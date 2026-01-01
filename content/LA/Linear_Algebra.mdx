@@ -1,0 +1,393 @@
+---
+title: "Linear_Algebra"
+category: "LA"
+date: "2026-01-01"
+---
+
+1. Vector Spaces 
+  1. A R n andC n 
+    - Complex Numbers 
+    - Lists 
+    - $$ F^n $$
+    - Digression on Fields  
+  
+  2. Definition of Vector Space 
+  3. Subspaces
+    - Sums of Subspaces
+    - Direct Sums
+
+2. Finite-Dimensional Vector Space
+  1. Span and Linear Independence
+    - Linear Combinations and Span
+    - Linear Independence 
+
+  2. Bases 
+  3. Dimension
+
+
+3. Linear Maps 
+  1. The Vector Space of Linear Maps 
+    - Definition and Examples of Linear Maps
+    - Algebraic Operations on L(V,W)
+  2. Null Spaces and Ranges 
+    - Null Space and Injectivity
+    - Range and Surjectivity
+    - Fundamental Theorem of Linear Maps 
+  3. Matrices 
+    - Representing a Linear Map by a Matrix
+    - Addition and Scalar Multiplication of Matrices
+    - Matrix Multiplication
+  4. Invertibility and Isomorphic Vector Spaces
+    - Invertible Linear Maps
+    - Isomorphic Vector Spaces
+    - Linear Maps Thought of as Matrix Multiplication
+    - Operators
+  5. Products and Quotients of Vector Spaces 
+    - Products of Vector Spaces
+    - Products and Direct Sums
+    - Quotients of Vector Spaces
+
+  6. Duality 101 The Dual Space and the Dual Map
+    - The Null Space and Range of the Dual of a Linear Map
+    - The Matrix of the Dual of a Linear Map
+    - The Rank of a Matrix
+
+4. Polynomials
+  1. Complex Conjugate and Absolute Value
+  2. Uniqueness of Coefficients for Polynomials
+  3. The Division Algorithm for Polynomials
+  4. Zeros of Polynomials
+  5. Factorization of Polynomials overC
+  6. Factorization of Polynomials overR
+
+5. Eigenvalues, Eigenvectors, and Invariant Subspaces
+  1. Invariant Subspaces
+    - Eigenvalues and Eigenvectors
+    - Restriction and Quotient Operators
+  2. Eigenvectors and Upper-Triangular Matrices
+    - Polynomials Applied to Operators
+    - Existence of Eigenvalues
+    - Upper-Triangular Matrices
+  3. Eigenspaces and Diagonal Matrices
+Minimization Problems
+7. Operators on Inner Product Spaces
+  1. Self-Adjoint and Normal Operators
+    - Adjoints
+    - Self-Adjoint Operators
+    - Normal Operators
+  2. The Spectral Theorem
+    - The Complex Spectral Theorem
+    - The Real Spectral Theorem 
+  3. Positive Operators and Isometries
+    - Positive Operators
+    - Isometries
+  4. Polar Decomposition and Singular Value Decomposition
+    - Polar Decomposition
+    - Singular Value Decomposition
+
+8. Operators on Complex Vector Spaces
+  1. Generalized Eigenvectors and Nilpotent Operators
+    - Null Spaces of Powers of an Operator
+    - Generalized Eigenvectors
+    - Nilpotent Operators
+  2. Decomposition of an Operator
+    - Description of Operators on Complex Vector Spaces
+    - Multiplicity of an Eigenvalue
+    - Block Diagonal Matrices
+    - Square Roots
+  3. Characteristic and Minimal Polynomials
+    - The Cayley–Hamilton Theorem
+    - The Minimal Polynomial
+  4. Jordan Form
+
+
+9. Operators on Real Vector Spaces
+  1. Complexification
+    - Complexification of a Vector Space 
+    - Complexification of an Operator
+    - The Minimal Polynomial of the Complexification
+    - Eigenvalues of the Complexification
+    - Characteristic Polynomial of the Complexification
+  2. Operators on Real Inner Product Spaces
+    - Normal Operators on Real Inner Product Spaces
+    - Isometries on Real Inner Product Spaces
+    
+10. Trace and Determinant
+  1. A Trace
+    - Change of Basis
+    - Trace: A Connection Between Operators and Matrices
+  2. Determinant
+    - Determinant of an Operator
+    - Determinant of a Matrix
+    - The Sign of the Determinant
+    - Volume
+
+11. Systmes of Linear Equations
+
+
+
+
+
+
+Vector space
+
+USe cases :Polynomial
+Analytic geomtry
+
+
+Matrix
+
+SLE
+
+Data
+
+Linear Mapping
+- Operator
+
+
+
+---
+---
+---
+
+<h1 align='center'> Vector space </h1>
+
+
+
+
+
+- Geometric Intepretation
+  https://mathoverflow.net/questions/16471/a-geometric-interpretation-of-independence/16484#16484
+
+  https://www2.stat.duke.edu/courses/Fall18/sta711/lec/wk-05.pdf
+
+
+  https://web.eecs.umich.edu/~fessler/course/600/l/
+
+
+  - COvariance
+
+    https://towardsdatascience.com/the-geometric-meaning-of-covariance-f8e6df967111
+
+### Symmetric Positive Definite Matrix
+
+Properties
+The null spaces only consisits of 0 
+$x^TAx >0 \rightarrow Ax=0 \space if \space x=0 \space and  Ax \neq 0 \space x \neq 0 $
+
+
+
+
+## Example
+
+ordred basis : (1,0), (1,1) for $\Bbb{R}^2$ and  
+ordred basis : (1, 1+t) for $\mathcal{P}_1(R)$
+$$ L : \Bbb{R}^2 \to  \mathcal{P}_1(R) $$
+$$ L = \begin{bmatrix} -1 & -1 \\ 2 & -3 \end{bmatrix} $$
+
+$$ L(1,0) = -1 \cdot 1 + 2 \cdot (1+t)  = 2t+1$$
+$$ L(1,1) = -1 \cdot 1 + -3 \cdot (1+t)  = -3t-4$$
+
+$$ L(2,-1) = 3L(1,0) + -1L(1,1) = 7+ 9t$$
+
+## Example
+What is the null space and range for 
+$$ T(x,y,z) = (-4y+2z, -x-9y+4z, x+y) $$
+
+$$ -4y+2z=0, -x-9y+4z=0, x+y=0 \implies $$
+$$kerT = \{ (x,y,z) | x =-y=-\frac{z}{2} \}$$
+
+$$ -4y+2z=a, -x-9y+4z=b, x+y=c  \implies $$
+$$ b+c = -8y+4z = 2a $$
+$$ImT = \{(a,b,c) | 2a-b-c=0 \} $$
+
+## Example
+
+$$ T(x,y,z) = (x+2y+z, y+z, -x+3y+4z) $$
+What is the dimension of kernel?
+
+$$ T= \begin{bmatrix}1&2&1 \\ 0 & 1&1 \\ -1&3&4 \end{bmatrix} \sim \begin{bmatrix}1&2&1 \\ 0 & 1&1 \\ 0&0&0 \end{bmatrix}$$
+
+nulltiyT = 3 - rank% = 1
+
+## Example
+
+$T$ can be representedb by
+$$ A = \begin{bmatrix}1&0&1&0 \\ 0 & 1&1&2 \\ 2 & 1 & 1 & 0 \\ 0 & 1 & 0 & 1 \end{bmatrix} $$
+
+Dimension of $T(\Bbb{R}^4)$?
+
+Image's dimension = rankA : 3
+
+## Example
+
+$$L: M_{4 \times 4}(R) \to M_{4 \times 4}(R), L(A) = A - A^T $$
+What is the dimension of kernel and range of L?
+
+$ L(A) = A - A^T = 0 \implies $
+$ A = A^T : $ Symmetric matrix
+To represent set of Symmetric matrix 4x4, we need to have basis of $\frac{(n)(n+1)}{2} = 10$ vectors.
+
+Image if set of alternating matrices.
+$\therefore \frac{(n)(n-1)} {2} = \frac{4 \times 3}{2} = 6$
+
+
+## Example
+
+$$ T: R^4 \to R^3 $$
+$$ T(x,y,z,w) = (x+2y+4z+5w, 2x+z+3w, -x+2y+az+2w) $$
+If T is surjective, then what is $a$?
+
+$rank(T) = \text{dim of codomain} =3 $
+$$T = \begin{bmatrix}1&2&4&5 \\ 2 & 0&1 & 3\\ -1 & 2&a &2 \end{bmatrix} \sim \begin{bmatrix}1&2&4&5 \\ 0 & -4& -7 & -7\\ 0 & 4& a+4 &7 \end{bmatrix} \sim
+\begin{bmatrix}1&2&4&5 \\ 0 & -4& -7 & -7\\ 0 & 0& a-3 &0 \end{bmatrix}$$
+
+$$ \therefore a\neq 3 $$
+
+## Example
+
+$$A = \begin{bmatrix}1&0 \\ 2 & 4 \end{bmatrix} $$
+$$ S = \{ (u,v) | \begin{bmatrix}u\\v \end{bmatrix} = A \begin{bmatrix}x\\y \end{bmatrix}, x^2+y^2 \leq 1 \} $$
+
+원을 보내면 원이 나옴 (원점을 포함하고 있을떄에만)
+
+$S_{orig} = \pi \cdot 1^2 $
+$S = |A| S_{orig}  = 4 \pi $
+
+
+
+## Algebraic Operations on L(V,W)
+
+<h1 align='center'> Null Spaces and Ranges </h1>
+
+
+## Null Space and Injectivity
+
+Null space(kernel) of $T$ = $ker(T)$ = $\{ v \in V | T(v) = 0 \}$
+
+Nullity(T) = dim(kerT) = n - rankT
+
+n = 열의 갯수 = dim(V)
+
+### Injectivity
+
+Injective linear mapping has $kerT = \{0 \}$. Since only one element in domain can be mapped to the element in the codomain. 
+
+![image](/images/LA/lm_geo_1.jpg)
+![image](/images/LA/lm_ij_1.jpg)
+
+Since $kerT = \{0 \} \to nullity(T) = 0$ 
+
+
+## Range and Surjectivity
+
+Range = $Im(T)$ = $\{ T(v) | v \in V \}$
+
+RankT = dim(ImT)
+
+### Surjectivity
+
+codomina = image $\to$ dim(W) = dim(ImT) 
+$ \therefore dim(W) = rank(T) $
+
+## Fundamental Theorem of Linear Maps
+
+
+
+
+### Notes
+
+Every matrix can be represented by symmterics and alternating matrix
+
+$A = \frac{1}{2} (A + A^T) + \frac{1}{2}(A-A^T)$
+
+## Elementary Matrics
+
+Definition An elementary matrix is any matrix that can be obtained by per- 
+forming an elementary row operation on an identity matrix. 
+
+Example
+
+$$ E_1 = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 0 & 1 \\ 0 & 1 & 0 \end{bmatrix} $$
+$$ E_2 = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 4 & 0 \\ 0 & 0 & 1 \end{bmatrix} $$
+$$ E_3 = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ -2 & 0 & 1 \end{bmatrix} $$
+
+<h3 align='center'> Theorems </h3>
+
+### Elementary matrix and elementray row operation (Thm 3.10)
+
+Let $E$ be the elementary matrix obtained by performing an elementary row operation on $I_n$. If the same elementary row operation is performed on an matrix $A_{n\times r}$, the result is the same as the matrix $EA$.
+
+### Inverse
+
+Each elementary matrix is invertible, and its inverse is an elementary matrix of the same type. 
+
+If A * A_inverse = I, then A_inverse is "undone" operation
+
+### Examples
+$$ E_1 = \begin{bmatrix} 1& 0 & 0 \\ 0 & 0 & 1\\ 0 & 1 & 0\end{bmatrix}, E_2 = \begin{bmatrix} 1& 0 & 0 \\ 0 & 4 & 0\\ 0 & 0 & 1\end{bmatrix}, E_3 = \begin{bmatrix} 1& 0 & 0 \\ 0 & 1 & 0\\ -2 & 0 & 1\end{bmatrix} $$
+
+
+$$ E_1^{-1} = E_1, I =  \begin{bmatrix} 1& 0 & 0 \\ 0 & 1 & 0\\ 0 & 0 & 1\end{bmatrix} \xrightarrow{R_2 \leftrightarrow R_3}  \begin{bmatrix} 1& 0 & 0 \\ 0 & 0 & 1\\ 0 & 1 & 0\end{bmatrix} \xrightarrow{R_2 \leftrightarrow R_3}  \begin{bmatrix} 1& 0 & 0 \\ 0 & 1 & 0\\ 0 & 0 & 1\end{bmatrix} $$
+
+
+$$ E_2^{-1} = \begin{bmatrix} 1& 0 & 0 \\ 0 & \frac{1}{4} & 1\\ 0 & 0 & 1\end{bmatrix} = \frac{1}{4}R_2$$
+$$ I =  \begin{bmatrix} 1& 0 & 0 \\ 0 & 1 & 0\\ 0 & 0 & 1\end{bmatrix} \xrightarrow{4R_2}  \begin{bmatrix} 1& 0 & 0 \\ 0 & 4 & 0\\ 0 & 0 & 1\end{bmatrix} \xrightarrow{4R_2}  \begin{bmatrix} 1& 0 & 0 \\ 0 & 1 & 0\\ 0 & 0 & 1\end{bmatrix} $$
+
+
+$$ E_3^{-1} = \begin{bmatrix} 1& 0 & 0 \\ 0 & 1 & 0\\ 2 & 0 & 1\end{bmatrix} = R_3 + 2R_1$$
+$$ I =  \begin{bmatrix} 1& 0 & 0 \\ 0 & 1 & 0\\ 0 & 0 & 1\end{bmatrix} \xrightarrow{R_3- 2R_1}  \begin{bmatrix} 1& 0 & 0 \\ 0 & 1 & 0\\ -2 & 0 & 1\end{bmatrix} \xrightarrow{2R_1+ R_3}  \begin{bmatrix} 1& 0 & 0 \\ 0 & 1 & 0\\ 0 & 0 & 1\end{bmatrix} $$
+
+Consideration
+- From a computational point of view, it's not good idea
+  - Just doing elementary row operation directly
+- It's good for theoretical analysis about invertible matrics and solutions of SLE.
+
+# Invertibility and Isomorphic Vector Spaces
+
+## Theorems
+
+### Checking only one condtion is enough! (Thm 3.13)
+Let $A$ be a square matrix. If $B$ is a square matrix such that either $AB = I$or $BA = I$, then A is invertible and $B^{-1} =  A$.
+
+둘 중 하나만 만족해도 역행렬인걸 보장할 수 있다.
+
+Proof)
+Suppose $BA=I$. Consider the equation $Ax= 0$. Left-multiplying by $B$, we have 
+$BAX =B0$. This implies that $x=Ix=0$. Thus, the system represented by $Ax= 0$ has the unique solution $x = 0$. 
+
+From the equivalences in the Fundamental Theorem, we know that $A$ is invertible. ($\because Ax=0$ has only trivial solution)
+
+So $\exists A^{-1}, AA^{-1} = I = A^{-1}A$ 
+
+If we now right-multiply both sides of $BA= I$ by $A^{-1}$, we obtain 
+$BAA^{-1} = IA^{-1} \to  BI = A^{-1} \to B = A^{-1}$
+(The proof in the case of AB I is left as Exercise 41.) 
+
+
+### Inverse and Elementary row operation (Thm 3.14)
+
+Let $A$ be a square matrix. If a sequence of elementary row operations reduces $A$ to $I$, then the same sequence of elementary row operations transforms $I$ into $A^{-1}$.
+
+
+## Moore-Penrose pseudo-inverse matrix
+inverse matrix가 정방행렬에만 통했다면 이건 모든 정사각행렬에 일반화된 케이스
+
+
+# Homomorphism
+Group Homomorphism
+
+
+----
+# Operators
+
+relates to square matrix
+
+## Upper traiangular matrix
+
+- Theorem
+  - 
+
+
+---
+

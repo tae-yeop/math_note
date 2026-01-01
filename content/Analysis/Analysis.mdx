@@ -1,0 +1,201 @@
+---
+title: "Analysis"
+category: "Analysis"
+date: "2026-01-01"
+---
+
+<h1 align='center'> Calculus </h1>
+
+---
+<h1 align='center'> Funcions and Limits </h1>
+
+
+
+# Functions
+
+
+## Monotone Fucntion
+
+### Theomres
+
+[Inverse of Strictly Monotone Function](https://proofwiki.org/wiki/Inverse_of_Strictly_Monotone_Function)
+
+Let $f$ be a strictly monotone real function which is defined on $I \subseteq R$. Let the image of $f$ be $J$. 
+
+Then $f$ always has an inverse function $f^{-1}$ and :  
+- if $f$ is strictly increasing then so is $f^{-1}$
+- if f is strictly decreasing then so is $f^{-1}$
+
+# Continuity
+
+liminf
+
+https://en.wikipedia.org/wiki/Limit_superior_and_limit_inferior
+
+<h1 align='center'> Derivatives </h1>
+
+
+Clairaut's Theorem
+
+If fxy and fyx are both defined and continuous in a region containing the point (a,b), then
+fxy(a,b)=fyx(a,b).
+
+
+---
+<h1 align='center'> Analysis </h1>
+
+
+# Basic Analysis Theorem
+
+## Differentiability
+
+- The set of all functions that have $n$ continuous derivatives on $X$ is denoted $C^n(X)$
+
+- The set of functions that have derivatives of all orders on $X$ is denoted $C^{\infty}(X)$.
+  -  Polynomial, rational, trigonometnc, exponential, and logarithmc functions are in $C^{\infty}(X)$.
+- When $X$ is an nterval of the real line, we will agam omit the parentheses in this notation.
+
+
+## Rolle's Thm
+
+![image](/images/Analysis/a_basic_1.png)
+![image](/images/Analysis/a_basic_2.png)
+
+## [MVT](http://www.math.ubc.ca/~feldman/m320/mvt.pdf)
+
+If $f \in C[a,b]$ and $f$ is differentiable on $(a,b)$, then a number $\exists c \in (a,b)$ such that $f'(c) = \frac{f(b)-f(a)}{b-a} $
+![image](/images/Analysis/cal_mi_c_1.PNG)
+![image](/images/Analysis/cal_mi_c_2.PNG)
+
+
+---
+<h1 align='center'> Multiple Integrals </h1>
+
+# [Change of Variables](https://www.youtube.com/watch?v=wUF-lyyWpUc)
+
+내가 계산하려고 하는 영역이 horizontal line이면 쉽다. 하지만 horizontal line이 아니라면 계산이 어렵다. 이를 horizontal 하게 바꾸도록 한다. 
+Change the messy XY-coordinate system into a nice UV-coordinate system.
+
+![image](/images/Analysis/cal_mi_c_3.PNG)
+![image](/images/Analysis/cal_mi_c_4.PNG)
+
+
+Set $u=x-y, v=y$
+$$ x=u+v, y=v$$
+$$J(u,v) = \begin{vmatrix} 
+            \frac{\partial x}{\partial u} & \frac{\partial x}{\partial v} \\  
+            \frac{\partial y}{\partial u} & \frac{\partial y}{\partial v}
+\end{vmatrix} 
+= \begin{vmatrix} 
+            1 & 1 \\  
+            0 & 1
+\end{vmatrix} 
+= 1
+$$
+
+![image](/images/Analysis/a_f_1.PNG)
+<img src='https://drive.google.com/file/d/1x8O7_blw7_BwBriS6sCEHr14EyJRRkjJ/view?usp=sharing'/>
+
+$$ \int_{1}^{2} \int_{1}^{2} f(g(u,v), h(u,v)) 1 \,dudv $$
+
+## Idea from sbustitution
+
+For $x=g(u)$
+$$ \int_{x=g(a)}^{x=g(b)} f(x) \,dx = \int_{u=b}^{u=a} f(g(u)) g'(u)\,du $$
+
+scaling factor $g'(u)$가 추가됨.
+양방향 어디쪽을 생각해도 됨.
+
+
+For mutlivariable calculus $x=g(u,v), y=h(u,v)$
+$$\iint_{R} f(x,y) \,dydx  = \iint_{G} f(g(u,v), h(u,v)) J(u,v) \,dudv$$
+Region $R$ is changed into $G$.
+multiplicative factor of $J(u,v)$ (Jacobian)이 추가됨.
+$$J(u,v) = \begin{vmatrix} 
+            \frac{\partial x}{\partial u} & \frac{\partial x}{\partial v} \\  
+            \frac{\partial y}{\partial u} & \frac{\partial y}{\partial v}
+\end{vmatrix} 
+$$
+
+## Derivation for Jacobian
+
+Transform little nudging in UV-system into XY-system.
+In nice UV-system, change in regions are just little rectangles. 
+
+In XY-sytem, red and green arrows go somewhere and whatever you get defines a paralleogram as in original sqaure tranform into a parallelogram. 
+
+<img src='https://drive.google.com/uc?id=1Zzhe7nbkmFGZFNNbpNjn1FgGox6gXjwv'/>
+<img src='https://drive.google.com/file/d/1Zzhe7nbkmFGZFNNbpNjn1FgGox6gXjwv/view?usp=sharing'/>
+
+The change in $x,y$ you get is resulting change from nudging in $u$. 
+A change in $x$ w.r.t $u$ times the little distance $du$.
+
+And In uv system, the area is just $dudv$
+
+same region but map back into xy system is area of parallelogram, a cross product. 
+
+<img src='https://drive.google.com/uc?id=1c9EkwH3286JgPThozT7dCVmnQFy0Rt1l'/>
+<img src='https://drive.google.com/file/d/1c9EkwH3286JgPThozT7dCVmnQFy0Rt1l/view?usp=sharing'/>
+
+
+## [Intuitive Proof](https://math.stackexchange.com/questions/267267/intuitive-proof-of-multivariable-changing-of-variables-formula-jacobian-withou)
+
+
+---
+<h1 align='center'> Vector Calculus </h1>
+
+
+
+---
+<h1 align='center'> ODE </h1>
+
+---
+<h1 align='center'> Caculus of variations </h1>
+
+http://www2.imm.dtu.dk/pubdb/edoc/imm3314.pdf
+
+Example 1
+
+The shortest distance between points A and B, caculus of variations will be applied as to determine the functional form of the problem. This can be illustradted as minimizing the line-integral. 
+
+$$ I = \int_{A}^{B} 1 \,ds(x,y) $$
+
+<p align="center">
+<img src='https://drive.google.com/uc?id=10FQwHFiLyV3KIcbUQRDq6KbJnk6UOQg0' width=50%  />
+</p>
+
+rewritten by a simple and heuristic observation.
+
+$$ ds = (dx^2 + dy^2)^{\frac{1}{2}} = dx[1+(\frac{dy}{dx})^2]^{\frac{1}{2}}$$
+$$ \frac{ds}{dx} = [1+(\frac{dy}{dx})^2]^{\frac{1}{2}} $$
+
+$$ I(x,y,\hat{y}) = \int_{A}^{B} [1+(\frac{dy}{dx})^2]^{\frac{1}{2}} \,dx $$.
+
+The above equation is kwnons as a functional, it depends on $x, y, \hat{y}$, where $\hat{y} = \frac{dy}{dx}$. 
+
+Functional derivative
+
+$$ \frac {\delta f(x)} {\delta f(y)} = \delta(x-x') $$
+where $$ 
+\begin{equation*} 
+  \delta(x) = 
+    \begin{cases} 1  & x=0 \\
+    0 & \text{otherwise} 
+    \end{cases} 
+\end{equation*}$$
+
+
+## [Functional](https://en.wikipedia.org/wiki/Functional_(mathematics))
+
+- In mathematical analysis, more generally and historically, it refers to a mapping from a space $X$ into the real numbers, or sometimes into the complex numbers, for the purpose of establishing a calculus-like structure on $X$.
+
+- In computer science, it is synonymous with higher-order functions, i.e. functions that take functions as arguments or return them.
+
+- Commonly, the space $X$ is a space of functions. In this case, the functional is a "function of a function", and some older authors actually define the term "functional" to mean "function of a function". However, the fact that $X$ is a space of functions is not mathematically essential, so this older definition is no longer prevalent.
+
+$ x_0 \to f(x_0)$  is a function, where $a_0$ is an argument of an function.
+$f \to f(x_0)$ is a functional, here, $x_0$ is a parameter.
+
+
+
+

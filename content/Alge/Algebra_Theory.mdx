@@ -1,0 +1,711 @@
+---
+title: "Algebra_Theory"
+category: "Alge"
+date: "2026-01-01"
+---
+
+```python
+# https://github.com/naftaliharris/Abstract-Algebra/tree/master/absalg
+# https://johnkerl.org/doc/kerl-pyaa.pdf
+# stacks.math.columbia.edu
+```
+
+```python
+1. Morphism
+	Group
+		Homomorphism
+	Linear Mapping(Linear transformation, Vector space homomorphism)
+		Special case
+			Isomorphism
+			Endomorphism
+			Automorphsim
+			Identity Automorphism(Identity mapping)
+
+```
+
+<h1 align='center'> Basic Set Theory </h1>
+
+
+### A Set
+
+- Collection of elements
+- Denoted with set builder notation
+
+### Atomic set(Point set)
+
+- a set containing a single element
+
+### A Space
+- collection of all elements under conisdertaion
+  - For example, A1={1}, A2={1,5,10,12}, and A3={30,2,7}, are all sets contained in the space of natural numbers, N={0,1,…}
+  
+  
+### Representation in Program
+
+Finite Intervals within the natural numbers
+$$ A_1 = \{x \in \Bbb{N} | 4 \leq x\leq 7 \} $$
+$$ A_2 = \{x \in \Bbb{N} | 7 \leq x\leq 9 \} $$
+
+```pyhon
+A1 <- c(4,5,6,7)
+A2 <- c(7,8,9)
+```
+
+Real Intervals containing an uncountably infinite number of points : represented with boundaries
+
+$$ B_1 = \{x \in \Bbb{R} | -2 \leq x\leq 1 \} $$
+$$ B_2 = \{x \in \Bbb{R} | 0 \leq x\leq 3 \} $$
+
+```pyhon
+B1_min <- -2
+B1_max <- -1
+
+B2_min <- 0
+B2_max <- 3
+```
+
+### Set Operations
+1. Set Complement  
+Given a set, A, its complement, $A^c$, all of elements not in that set
+$$ A^c = \{ x \in X | x \notin A \} $$
+
+2. Set Union
+
+$$ A_1 \cup A_2 = \{ x \in X | x \in A_1 \text{or} x \in A_2 \} $$
+
+3. Set Intersection
+
+$$ A_1 \cap A_2 = \{ x \in X | x \in A_1 \text{and} x \in A_2 \} $$
+
+대상이 Finite인지 Infinite한지에 따라서 결과의 형태가 다를 수 있음
+
+Finite
+- Finite intersections
+  -  n개의 유한한 sets을 finite intersection하면 open set이 나옴
+  - $\because$ With 2 open sets => open
+				
+Infinite
+- Countable
+  - Countable intersections
+    - With many open sets => not always open
+    - With may closed sets => closed
+  - Countable Union
+    - With many open sets => open
+- Incountable
+
+
+### Set Properties
+Isomorphic
+
+## [Cartesian Product and Relations](http://abstract.ups.edu/aata/section-sets-and-equivalence-relations.html)
+
+### Ordered Pair
+
+The symbol $(a,b)$ or $\langle a,b \rangle $ denotes the ordered pair consisting of a and b together with the specification that a is the first element of the pair and b is the second element. 
+$$ (a,b) = \{ \{a\}, \{a,b\} \} $$
+
+Two ordered pairs $(a, b)$ and $(c, d)$ are equal if, and only if, $a = c$ and $b = d$. Symbolically: $$ (a,b) = (c,d) $$
+
+
+### Relation
+
+a relation is a set of ordered pair, e.g.
+$ A = \{ (2,4), (4,8), (6,12)  \} $
+
+So we have set up relations as sets with specialed objects which preserve order.
+
+### Function
+
+A function is a special sort of relation.
+
+_Definition_
+A relation , F, is said to be a function iff for all $x \in dom(F)$, there is a unique $ y \in ran(F)$ such that $(x,y) \in F$.
+
+$ A = \{ (2,4), (4,8), (6,12)  \} $ is a function 
+
+$ B = \{ (2,4), (4,6), (4,8), (6,12)  \} $ is not a function
+
+That unique y-value is also called $F(x)$. since y is determined uniquley not ambiguously, we can write : 
+$$(x, F(x)) \in F$$
+
+A function, $F$, maps a set $A$ into another set $B$ iff : 
+
+$ dom(F) =A $ and $ran(F) \subseteq B$
+Often written as : 
+$$ F: A \to B$$
+
+Consider two sets:
+$$ A = \{2,4,6\}, B=\{4,8,12,16\} $$
+
+and a function :
+$$ F=\{ (2,4), (4,8), (6,12) \} $$
+
+Observe that : 
+$$ dom(F) = \{ 2,4,6 \} = A $$
+$$ ran(F) = \{ 4,8, 12, \} \subseteq B$$
+Therefore, $F$ is a function mapping $A$ into $B$.
+
+
+
+
+## Function
+
+https://www.youtube.com/watch?v=C-2QFE9zsPU
+
+### Special sorts of function
+
+1. Surjective (onto)
+
+for each element in codomain, there is at least on element x in domain
+
+![image](/images/Alge/al_set_f_1.png)
+![image](/images/Alge/al_set_f_1.png)
+
+_Defintion_
+
+a function $F$ maps $A$ onto $B$ iff:
+$$ dom(F) = A  \quad \text{and} \quad ran(F) = B$$
+
+Equivaletnly, for all $y \in B$, there exists an $x \in A$ such that $(x,y) \in F$.
+
+$A=\{2, 4, 6 \}, B=\{ 4,8, 12 \} $
+$ F= \{ (2,4), (4,8), (6, 12) \} $
+
+Observe that $dom(F) = A$ and $ran(F)=B$. So $F$ is a surjcetive mapping of $A$ to $B$.
+
+
+2. Injective (one-to-one)
+
+distinct element in domain mapped into distinct elements in codomain
+
+![image](/images/Alge/al_set_f_2.png)
+![image](/images/Alge/al_set_f_2.png)
+
+_Defintion_
+
+$F$ is one-to-one iff for all $y\in ran(F)$, there exists 
+3. Bijective (injective + surjective)
+
+![image](/images/Alge/al_set_f_3.png)
+![image](/images/Alge/al_set_f_3.png)
+
+non-injective non-surjective (not a bijective)
+
+![image](/images/Alge/al_set_f_4.png)
+![image](/images/Alge/al_set_f_4.png)
+
+Zerman-Frankel Set theroy
+
+
+Axiom of Choice
+	https://mathoverflow.net/questions/228533/existence-of-spanning-tree-implies-well-ordering-principle
+	https://ncatlab.org/nlab/show/well-ordering+theorem
+	https://math.stackexchange.com/questions/15668/axiom-of-choice-examples
+
+
+---
+<h1 align='center'> Algebra </h1>
+
+## 1. Overview 
+
+Construct a set of objects(symbols) and a set of rules to manipulate these objects to formalize intuitive concepts
+
+Power of Algebra : Take properties from concrete setting(R^n) and abstract them into general setting
+
+_What is Algebra?_
+
+수학적 심볼과 심볼에 대한 수학적인 엄밀한 규칙
+  - 예를 들어 Measure theory에선 집합이라는 수학적 객체로 표현되는데 이게 존재함으로써 관심을 가지는 집합에 어떤 element들에 대한 규칙을 부여할 수 있음(Space로써 정의되는 순간)
+  - 예를 들어 sigma-algebra라면 3가지 조건을 만족해야함
+
+
+## 2. Major Algebra
+
+Abstract Algebra
+1. Group
+2. Ring
+3. Field
+
+Algebra of Sets
+1. Sigma Alegebra
+
+Linear Algebra
+1. Vector space (Vectors and certain rule to manipulate vectors)
+2. Inner Product space
+
+Concrete Algebra
+1. Natural
+2. Real
+
+## 3. Collections of Points
+1. Sequence
+2. Series
+3. Topology
+
+
+## [4. Mathematical Structure](https://en.wikipedia.org/wiki/Mathematical_structure)
+
+### Defintion
+
+A set endowed with some additional feature(structure)
+![image](/images/Alge/aa_1.png)
+![image](/images/Alge/aa_1.png)
+
+### Relation
+
+![image](/images/Alge/a_ma_1.jpg)
+### Features
+
+1. Operation
+- Inner Operation : $V \times V \to V $
+- Outer Operation : two sets  $A \times V \to V $
+
+2. Relation
+
+- Equivalence Relations
+- Transitive
+- Symmetric
+- Reflexive
+- Function
+  - Linear, Non-Linear
+  - Isomorphism
+  - Endomorphism
+  - Automorphism
+  - Homomorphism 
+
+3. Metric
+4. Topology
+5. Structure(relationship between points)
+
+## Possible structures
+
+1. measures
+2. algebraic structure
+3. topologies
+4. metric structures (geometries)
+5. orders
+6. events
+7. equivalence relations
+8. differential structures
+9. categories.
+
+## Example: the real numbers
+
+The set of real numbers has several standard structures:
+
+- An order: each number is either less or more than any other number.
+- Algebraic structure: there are operations of multiplication and addition that make it into a field.
+- A measure: intervals of the real line have a specific length, which can be extended to the Lebesgue measure on many of its subsets.
+- A metric: there is a notion of distance between points.
+- A geometry: it is equipped with a metric and is flat.
+- A topology: there is a notion of open sets.
+
+There are interfaces among these:
+
+- Its order and, independently, its metric structure induce its topology.
+- Its order and algebraic structure make it into an ordered field.
+- Its algebraic structure and topology make it into a Lie group, a type of topological group.
+
+
+
+<h1 align='center'> Algebraic structure </h1>
+
+How to define algebraic structure : Set + Operation + Axiom
+
+Group
+Ring
+Field
+
+
+<h1 align='center'> Ring </h1>
+
+http://mathonline.wikidot.com/rings
+
+<h1 align='center'> Groups </h1>
+
+- One Inner operation
+- Axiom on the operation
+  - clouser, associativity, identity law, inverse law
+
+
+Abelion Group
+- Group + commutative Axiom
+
+
+<h1 align='center'> Fields </h1>
+
+Set accord to laws of arithmetic
+
+# Informal Definition
+한 집합이고 2개의 Operation(+, X)이 이 집합에 대해서 정의됨
+  - 두 연산은 Rational Number와 Real Number에 동작하는 것과 유사하게 동작
+
+Additive Inverse와 Multiplicative Inverse가 존재함
+  - 이 때문에 Inverse Operations(-, /)이 가능
+
+
+# 종류
+- The field of rational numbers
+- The field of real numbers
+- The field of complex numbers
+
+
+Ordered Field
+
+<h1 align='center'> Geometric Space </h1>
+
+Set + Added Structure
+
+1. Hyperplane : In higher dimensions, an object(line, plane, etc) determined by a single equation
+
+2. Linear Space
+  - Vector Space : Group over Inner, Outer Operations
+  - [Affine Subspace(Linear Maniflod)](http://www.columbia.edu/~md3405/Maths_LA4_14.pdf)
+
+Let $V$ be a vector space, $x_0 \in V$ and a subspace $U \subseteq V$.
+Then the subset L is called affine subspace of $V$.
+$$ L = x_0 + U := \{ x_0 + u : u \in U \} \\ $$
+$$ = \{ v \in V| \exists u \in U : v=x_0 + u \} \subseteq V $$
+
+$ U$ is called direction space, $x_0$ is called supprot point. 
+
+4. Topological space
+  - Manifolds
+
+<h1 align='center'> Topology </h1>
+
+# Metric
+
+## Overview
+
+Distance function이라고도 부름
+
+한 집합에 있는 두 elements pair의 거리를 정의함. 
+
+Metric은 어떤 한 집합에 대한 topology를 유도할 수 있음
+- 하지만 모든 topologies가 metric 하나에서 만들어지는 건 아님
+
+## Definition
+
+A metric on a set $X$ is a function (called the distance function or simply distance) 
+$$ d: X \times X \to [0, \infty) $$
+
+where $[0, \infty)$ is the set of non-negative real numbers and for all $x, y, z \in X$, the following conditions are satisfied: 
+1. $d(x,y) \geq 0 $ : non-negativity or sepraation axiom
+2. $d(x,y)=0 \iff x=y $ : identity of indiscernibles
+3. $d(x,y) = d(y, x)$ : symmetry
+4. $d(x,z) \leq d(x,y) + d(y,z) $: subadditivity or triangle inequality 
+
+Conditions 1 and 2 together define a positive-definite function. The first condition is implied by the others.
+
+## Example
+
+In $\Bbb{F}$, $|\cdot|$ is metric.
+$$d(x,y) = |x-y| $$ 
+
+In $\Bbb{R}^n$ (Eucledian space), Eucledian distance is meric.
+$$d(x,y) = (\sum |x_i - y_i |^2)^{\frac{1}{2}} $$
+
+In Hilbert Space, Inner Product is metric.
+
+
+## [Difference with Norm](https://www.quora.com/What-is-the-difference-between-a-metric-and-a-norm)
+
+1. Metric은 임의의 집합에 대해서 두 개의 점을 받아들임
+  - 어떤 집합에 대해서는 시각화가 어렵고 구조화가 어려울 수 있음
+
+2. Norm은 Vector space에서만 정의됨
+  - 원점으로 부터 측정해서 Vector의 length를 알려줌
+  - Vector space이기 때문에 어떤 구조를 띌 수 있음
+
+3. 어떤 한 Norm이 있다면 이것은 Vector space위에 정의된 한 Metric임(모든 Norm은 metric임)
+  - 왜냐면 length = origin으로 부터 거리
+  - 하나의 벡터를 두 벡터의 차이로 나타낼 수 있음
+    - 벡터 공간은 어떤 filed에 대해 정의되어 있기 때문에 뺄셈이 존재하기 때문
+  - 이 하나의 벡터를 norm이 집어넣는 것은 두 벡터를 어떤 metric에 집어넣는 것과 같음
+  - $||x||= ||v−w||=d(v, w) $ where $v−w \in V$
+  - 따라서 Metric space에서 성립하는 무언가는 Normed space(vector space with norm)에서도 성립함
+4. 반대로 한 Metric은 어떤 Norm이 될 수 없음
+  - 왜냐면 일반적인 어떤 임의의 집합에는 덧셈조차 정의되지 않을 수 있기 때문
+
+## Metric Space
+
+집합 하나와 metric의 튜플을 metric space라고 함
+
+# Topology
+
+<h2 align='center'> Overview </h2> 
+
+A topolow is any collection of sets(sets of points) that satisfies the given three conditions. 
+
+That means that most sets have more than one possible topology that can be defined on them. For example, there are several possible topologies you can define on $\Bbb{R}$. 
+
+
+
+location of points relative to each other will be more important than their absolute loacation, or size in a coordinate system  (addition, multiplication not work anymore)
+
+
+Subspaces의 continuous deformation을 정의함
+더 일반적으로 모든 종류의 continuity를 정의함
+
+Properties of a geometic object와 관련됨
+- Continuous deformation 중에도 보존되어야함
+  - Stretching, twisting, crumplng, bending
+  - Tearing와 gluing은 포함되지 않음
+
+
+
+	
+
+
+## Motivation
+
+Provide a formal way to define important properties like continuity, nearness.
+
+- Discrete Spaces vs Continuous Space
+  - arised from their different topologies
+- Common spaces(intgers, real) have unique topologies 
+  - theire intuitive properties arised from
+
+After some kind of way to identifying how different points in X can be related to each other, how they can be defined as nearness.
+(just simple set X does not have nearness)
+
+
+Integer and real numbers have unique topologies that many of more intuitive properties arise
+
+[## Application](https://math.stackexchange.com/questions/73690/real-life-applications-of-topology)
+
+## Nearness
+
+A topology doesn't encode the idea of 'nearness' between points in the same way a metric does. Instead, it tells us when a point is 'near' to a set.
+
+If we restrict ourselves to Hausdorff spaces for simplicity, then two points are either the same, or they are different points, and there is no topological distinction between two points at a distance of 1 and two points at a distance of 2. However, it does make sense to say that the point 0 is 'near' to the open interval (0,1) - it is not contained in that interval, but there are points in (0,1) that get arbitrarily close to 0.
+
+
+<h2 align='center'> Defintion </h2>
+
+complete collection of all open sets
+Topology comes from a space
+Collection of subsets of X
+It contains empty sets and full space
+closed under countable unions and finite intersections
+
+
+how to define nearness
+		§ neighboor
+		§ n-hood
+    ball
+
+A Topology on a space(X) 
+- Collection of sets that contains the empty set and full space
+- is closed under countable unitons and finite intersections
+
+The sets in topology are called topologically open sets
+complement of any open set is called topologically closed set
+
+Topology is not an sigma-algebra
+topologically open sets are not closed under the complement
+
+<h2 align='center'>  Induction by metric space </h2>
+
+$ (X, d)$ metric space. Then the set of all open sets of $X$ is a topology on $X$. (_open_ is defined using only $d$).
+
+### Open
+A set is open in a given metric if for all $a \in A$, there exists a ball that contains $a$ and is  itself contained in $A$.
+
+For example, $X$ is equipped with a discrete meric, then every singleton set ${x_0}$ is an open set because it is a actually an open ball : 
+$$ {x_0} = \{ x \in X : d(x,x_0) < \frac{1}{2} \} $$
+discrete metric
+$$\begin{equation*} 
+  d(x,y) = \begin{cases} 0 & x=y \\
+        1 & x \neq y
+        \end{cases} 
+\end{equation*} $$
+
+Futhermore, it means that every set $ A \subseteq X$ is open, because for each $a \in A$ you can find a ball that contains it and is contained in $A$. Namely, that ball is $\{ a \}$.
+
+That means that the set of all open sets given the discrete metric is just the set of all sets. Therefore, the topology induceds by the discrete metric is the discrete topology.
+
+## [Continuity](https://math.stackexchange.com/questions/1491045/topology-texti-what-is-a-topology-textii-what-does-a-topology-induc)
+
+The intuition behind the definition of continuity is that a function $ f: \Bbb{R} \to \Bbb{R}$ is countinuos at a point $x_0$ iff points are "close"to $x_0$ $\to$ points that are "close" to $f(x_0)$.
+
+This same informal, imprecise definition also captures what it means for a function $ g : \Bbb{R}^n \to \Bbb{R}^m $ to be continuous. We look for points that are "close together" and we require that points that start out "close" don't get mapped "apart".
+
+What if we step away from $\epsilon - \delta$ definition of continuity. What if we want to talk about a function from one set to antoher, where the sets don't necessarily have to be though of as points in some $n$-dimensional space? Is it possible to talk abouht "continuity" if we lack a way to talke about "distance"?
+
+## Open and Nearness
+
+Each open set in a general topology defines a kind of "nearness" in the sense that given any two points and any open set we can ask whether those points belong to the set, and if they do, we can say that those two points are "close" to each other relative to that set.
+
+The condtion that the entire space $X$ is open means that there is a "maximally loose" kind of "nearness" that does not care which points you choose, because (relative to $X$) any two points are "nearby".
+
+The condition that the empty set is also open means that there is a "maximally strict" kind of "nearness" that does not care which points you choose, because (relative to $\emptyset$) no two points are "nearby".
+
+
+In most topological spaces, there are more open sets that just those two. In general open sets nest within each other, so that two points might be "nearby" relative to one open set, but not "nearby" relative to a smaller open set. 
+
+Thus being in an open set together generalizes and abstracts the idea of "being close together" without requiring that we have a way of assigning a numerical measure to the distance between two points. 
+
+## Distance and Continuity
+
+But sometimes there is a way to measure the distance between two points: a metric. And when there is, that metric induces a natural topology, in which we can define "$x, y$ are close" to mean "$x$ and $y$ are less than some distance $\epsilon$ apart from each other." 
+
+
+Let's pretend there's a such thing as "infinitely close." (There isn't generally, but let's pretend.) We care about this, because ideas like "continuity" depend on an intuitive notion of "infinitely close," even though it doesn't actually exist (usually). So, how would we describe this notion?
+
+
+Well, with metric spaces, if we want to say that $x$ and $y$ are infinitely close, we can try saying something like "$d(x, y) < 1$, and $d(x, y) < 0.1$, and $d(x, y) < 0.01$, and..." and so on. 
+That is, they approach it with the idea of _distance._ 
+
+Topological spaces approach this from a more set-theoretic perspective. If we want to say $x$ is infinitely close to O, we could say "$x \in (—1, 1)$, and $x \in (—0.1, 0.1)$, and $x \in (—0.01, 0.01)$, and..." 
+
+
+This line of thinking leads you to the idea of a "neighborhood." (A set $N$ is a neighborhood of $x$ if there's an open set $O$ with $x \in O \subseteq N$).
+In this line of thinking, a neighborhood of $x$ is expected to contain everything infinitely close to $x$. Most people introduce topology in 
+terms of open sets, mostly out of convenience. (An open set is a set that's a neighborhood of each of its points.) 
+
+
+However, I've also seen it introduced in terms Of neighborhoods. It 
+doesn't really matter, since you can define them in terms Of each other. 
+
+So, the topology of a topological space is the set of open sets in it. The axioms of the topology are the properties that we'd expect open sets to have.
+
+## I
+Let me start with the following definition: 
+In a metric space $(M, d)$, we can say that $S$ is an open set (with respect to the topology induced by $d$) if for every element $s \in S$, there exists $\epsilon > 0$ such that the ball 
+
+$$ B(s, \epsilon) = \{x \in M | d(x, s) < \epsilon \} \quad \text{satisfies}\quad  B(s, \epsilon) \subset S. $$
+
+
+This means that if you can put a little open ball (defined by the metric) around any elements of $S$, then it is open. 
+
+We can also say that $\bar{s}$ lies in the border of $S$, i.e. $\bar{s} \in \partial S$, if for every $\epsilon > O $ 
+we have $ B(\bar{s}, \epsilon) \cap S \neq \emptyset$ and $B(\bar{s}, \epsilon) \cap (M \setminus S) \neq \emptyset$.
+
+
+![image](/images/Alge/al_t_1.png)
+![image](/images/Alge/al_t_1.png)
+
+![image](/images/Alge/al_t_2.png)
+![image](/images/Alge/al_t_2.png)
+
+![image](/images/Alge/al_t_3.png)
+![image](/images/Alge/al_t_3.png)
+
+![image](/images/Alge/al_t_4.png)
+![image](/images/Alge/al_t_4.png)
+
+
+# Topological space
+
+Topology하는 structure가 부여된 a set : Tuple of space $X$ + a topology $\tau$
+
+$\tau$ is a family of sets that tells you the properties of subsets of $X$ (i.i., it tells you what elements are open)
+
+subsets in topology is open sets
+
+  - $X , Y \in \tau$, then union(X, Y) in T
+
+## Example
+
+Eucllidean space는 metric space이고, 이는 topological space의 한 예시임. 왜냐면 distance(metric)이 topology를 정의하기 때문
+## Axioms for a topology
+
+### Origin
+
+different metric can give different topology
+
+## Role
+1. shape of the set X
+2. topology can give neighbors, continuity, convergence, etc.
+3. continuity is defined in terms of open sets
+4. properties of $\Bbb{R}$ line change when we change the topology
+  
+## Different topology on X
+pick another collection of subsets of X
+
+- Trivial Topology : empty set and the set itself is open
+
+- Sorgenfrey topology  :$[a, b) \quad \text{for} \quad a<b $
+
+
+
+## [Manifolds](https://math.stackexchange.com/questions/1211762/what-is-a-manifold/1211764)
+
+### Overview
+
+>Topological space where looks just like Euclidean space at local scale, but globally might be complicated like sphere or torus.  
+
+>need to know how transition map glue the patches
+- open sets + coordinate maps define the local morphism
+
+>Connection with physics happens when a particular abstract mathematical object reflects the structure of the physics under scrutiny
+
+>Manifolds gives intuitive notion of geometric space
+
+>Topological space is too weak for physical structure and goes beyond common sense intuition 
+
+>smooth manifold is the correct object for idea of space which you would parameterized with coordinates 
+
+
+### Formal Definition
+
+A topolical space $X$ is called locally Euclidean if there is a non-negative integer $n$ such that every point in $X$ has a neighborhood which is homeomorphic to real n-space $R^n$
+
+A toplogical manifold is a locally Euclidean Hausdorff space
+if the transition maps (between charts) are smooth, we have a smooth 
+manifold; if they are continuous then we have a topological manifold. 
+
+to exclude pathological examples; this is why second-countability is applied - to 
+remove the long line; and hausdorffness, to remove the the line with two origins.
+
+### Example
+
+- n-Manifolds
+			§ The real coorinate space R^n is an n-manifold
+A circle is a compact 1-manifold
+
+<h1 align='center'> Category Theory </h1>
+
+
+
+## Morphism
+
+A morphism is a map between two objects in an abstract category 
+
+### Homomorphism
+
+>A general morphism is called a homomorphism, 
+
+Linear Homomorphism
+$$ f: S \to T$$
+$$ \forall x,y \in S, f(x+y) = f(x) + f(y) $$
+$$ \forall x \in S, \alpha \in F, \alpha f(x) = f(\alpha x) $$
+
+Group Homomorphism
+
+$ (G, \cdot) \text{and} (H, \star)  $ are groups
+$$ \phi : G \to H $$
+$$ \forall x,y \in G, \phi(x\cdot y) = \phi(x) \star phi(y) $$
+
+### Monomorphism
+>A morphism $f : Y \to X$ in a category is a monomorphism if, for any two morphisms $u, v : Z \to Y $, $fu=fv$ implies $u = v$. 
+
+### Epimorphism
+A morphism $f : Y \to X$ in a category is an epimorphism if, for any two morphisms $u,v : X \to Z$, $uf = vf$ implies $u=v$.
+
+### Isomorphism(Bijective morphism)
+A bijective morphism is called an isomorphism (if there is an isomorphism between two objects, then we say they are isomorphic), 
+
+The concept of isomorphism generalizes the concept of bijection from the category Set of sets to general categories.
+
+### Endomorphism
+A surjective morphism from an ObJect to itself is called an endomorphism
+
+### Automorphism 
+An isomorphism between an Object and itself is called an automorphism 
+
+### Homeomorphism
+
+

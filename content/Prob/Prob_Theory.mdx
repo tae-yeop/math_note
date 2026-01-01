@@ -1,0 +1,1412 @@
+---
+title: "Prob_Theory"
+category: "Prob"
+date: "2026-01-01"
+---
+
+# Probability Theory
+
+
+<_details>
+
+- Overview
+  - Mathematical Structure : Probability and Probability Space
+
+- Random Variables, Vectors
+  - Definition
+  - Relationship
+    - Independence
+      - Conditional Indepedence
+    - Geometrical Interpretation
+      - Independence
+      - Inner Product
+  
+  - Transformations
+
+- Probability Measure and Distribution
+  - MGF
+  - Probability Measure Distatnce
+    - 
+
+- Probabiltiy Theomres
+  - Inequailities
+  
+- Statistical Properties
+  - Summary Statistics
+
+- Asymptotical Theory
+  - Stochastic Sequences
+  - Storchasti Covergence
+  - Theorems
+    - LLN
+    - CLT
+  - Empirical Distribution
+    - Monte Carlo
+
+- Inferential Statistics
+  - Classical 
+    - Point estimation
+    - Set estimation
+    - Hypothesis Testing
+    - Linear Regression
+    - ANOVA
+  - Bayesian 
+
+
+- Modeling
+  - Grpahical Modeling
+
+</details>
+
+
+
+
+
+
+
+
+
+
+
+---
+---
+---
+<h1 align='center'> Probability Theory </h1>
+
+
+---
+<h1 align='center'> 1. Overview : Mathematical Structure </h1>
+
+## 1.Probability
+
+### Motivations
+
+We want plausible reasoning but classical logic is not enough. Probability gives generalization of Boolean logic(classical logical reasoning). It need to extend the discrete true and false values of truth to continuous plausibilities (Jaynes)
+			
+3 mathmaticla criteris that must apply to all plausibilties (mml-book)
+  - degrees of plausiblity are represented by real numbers
+  - these numbers must be based on rules of common sense
+  - resulting reasoning must be consistent
+
+- meansing of consistent
+  - consistency or non-contradiction : When the same result can be 
+reached through different means, the same plausibility value must 
+be found in all cases. 
+  - honesty : All available data must be taken into account. 
+  - reproducibility : If our state of knowledge about two problems are 
+the same, then we must assign the same degree of plausibility to 
+both of them. 
+
+
+패턴 인식 분야에서 핵심적인 컨셉은 불확실성에 대한 개념이다.
+- 불확실성은 측정에서 noise를 통해 그리고 데이터셋의 제한된 사이즈를 통해서 발생한다
+
+확률 이론은 불확실성을 측정하고 다루는 일관된 프레임워크를 제공
+- decision theory와 결합하면 모든 정보가 우리에게 이용가능하다 했을때 최적의 예측을 할 수 있게 한다.(심저어 정보가 불완전하고 모호할지라도)
+
+
+### Two major Interprestations of Probability in ML
+- Bayesian
+  - use probability to specify the degree of uncertainty
+  - subjective probability
+	- degree of belief or uncertainty that the user has about an event
+- Freqeuntist
+  - a fraction of times an event occurs
+	- Relative frequencies of events to the total number of events that occured
+the probability of an event is defined as the relative frequency of the event in the limit when one has infinite data
+Discrete and Continuous Prob(Random Variables)
+
+
+### Two type of Probability
+
+- Discrete Probability
+  - a Probabiltiy that a discrete random variable takes a particular value x
+
+- Continuous Probability
+  - a Probabiltiy that a continuous random variable is in iterval
+    - why interval?
+      - $T$ is not discrete, $|T|$ = infinite
+  - Continuous Probability spaces
+    - two additional technicalities
+      - event space needs to behave well under set complements, set intersectons and set unions
+      - size of set(measure) is tricky
+        - can't rely on counting
+    - Borel sigam-algebra
+      - sets that behave well under set operations + a topology
+
+
+##2. Probabilty Space
+
+Allows us to quantify the idea of a probability, but do not use directly this
+		
+Components : (Ω, A, P) Sample Space, Events, Probabiliy measure of an event
+1. Sample space Ω : 
+
+set of all possible outcomes of the experiment. two successive coin toss : $\{ hh, ht, th, tt \}$
+
+2. Event space(grand hsitory) $ A$ or $E$ : 
+	
+space of potential results of the expriment. collection of events(subset of sample space). For discrete probability distribution, event space is the power set of sample space.
+
+- why we need this when we already have sample space : 
+  1. for defining measure
+  2. for joint probability?
+  3. to define total probability P(Ω) = 1
+
+3. Probability measure P : 
+
+Each event in A, associate a number P(A) that measure the probability that event will occur
+				
+				
+        
+Why we need to know about probability space?
+
+- Probability space is main mathematical structure in this topic
+- Just like all real analysis result came from field axiom, Probability thms comes from probability space
+- Use mathematical structure to describe random outcomes of experiments
+  - Can't determine the outcome, but with regularity in average outcome we can perform automated reasoning
+- Modern Probability is based on a set of axioms proposed by komolgorov
+- We can model real-world phenomenon with Probability space (But not aht practical)
+
+
+--- 
+<h1 align='center'> 2. Random Variables and Random Vectors </h1>
+
+#1. Random Variables
+
+
+Quantifying uncertainty requires a RV.
+Confusing name 
+
+(because it's neither random thing nor variable like x,y in definition) 
+It is a function not variable like alegebra(x,y) or variable in CS.
+Map : outcomes of random experiments -> a set of properties that we are interested in
+
+
+_Definition_
+
+$$ X: \Omega \to T (\text{target space}) $$
+$$ \omega \in \Omega \quad X : \omega \to \Bbb{R} $$
+
+- Takes an outcome and returns a "particular quantitiy of interest" x value (in the target space)
+- two secuccessive coin toss
+  - if we interests in counting of head
+  - X(hh) = 2, X(ht) = 1, X(th)=1, X(tt) = 0 T = {0, 1,2}
+
+- 			if Ω and T is finite set, then mapping can be expressed by lookup table
+			If someone has different mapping X(different interests), then probability of an outcome might be different
+어떤 형태의 Probabilty Space에 관련없이 Relevant Probabilistic Information을 R(실수)에 매핑하는 효과
+
+_Notation_
+
+  1. The dependnce of $X$ on $\omega$ is omitted, write $X$ instead of $X(w)$.
+  2. $A \subseteq \Bbb{R}$, $P_X(A) = P(X \in A) = P(\{ \omega \in \Omega : X(\omega) \in A \})$
+
+
+
+  - $P_X(A)$ is to be interpreted as a probability measure on the set of real numbers, induced bt the random variables $X$. 
+  - Often statistian construct probabilstic model where random variable $X$ is specified by diretly $P_X$ without defining sample space $\Omega$.
+
+_Discrete or Continuous Random Variable_
+
+- Discrete random varaible
+  - Target space(range of random variable) is finite or countably infinite
+- Continuous random variable
+  - Target space is R or R^D
+
+- Relationship
+
+  - Independence
+  - Conditional Indepedence
+- Geometrical Interpretation
+- Independence
+- Inner Product
+- Transofmration
+    - Change of Variable
+    - Random Variables
+      - CDF defintion
+      - Probability Intergral Theorems
+    - Expectation (LOTUS)
+
+
+[IPM](https://dlennon.org/page/20180914_prob)
+
+
+https://web.kamihq.com/web/viewer.html?source=extension_pdfhandler&extension_handler=webrequest_1_autoload_true_user_8054887&file=https%3A%2F%2Focw.mit.edu%2Fcourses%2Feconomics%2F14-30-introduction-to-statistical-methods-in-economics-spring-2009%2Flecture-notes%2FMIT14_30s09_lec09.pdf
+
+
+https://web.kamihq.com/web/viewer.html?source=extension_pdfhandler&extension_handler=webrequest_1_autoload_true_user_8054887&file=http%3A%2F%2Fwww.cs.columbia.edu%2F~jebara%2F4771%2Ftutorials%2Flecture12.pdf
+
+https://timvieira.github.io/blog/post/2020/06/30/animation-of-the-inverse-transform-method/
+
+#4. Random Vectors
+
+## A. Two condinuous random variables
+
+### Joint PDF
+_Definition_ 
+
+Let X and Y be two continuous random variables, and 
+let $S$ denote the two—dirnensional support of $X$ and $Y$. Then, the 
+function $f(x, y)$ is a joint probability density function if it satisfies the following three conditions: 
+
+
+1. $f(x,y) \geq 0 $
+2. $\int\int f(x,y) \,dxdy = 1$
+3. $P[ (X,Y) \in A] = \iint_{A} f(x,y) \,dxdy \quad$  where $\{ (X Y) \in A\}$ is an event in the $xy$—plane.
+
+### Example
+
+Let $X$ and $Y$ have joint probability density function: 
+$$ f(x,y) = 4xy $$  for $O < x < I$ and $0 < y < 1$. 
+Is $f(x,y)$ a valid p.d.f.? 
+
+![image](/images/Prob/rvec_joint_1.png)
+![image](/images/Prob/rvec_joint_1.png)
+
+### Marginal PDF
+
+_Definition_ 
+
+$$f_X(x) = \int_{-\infty}^{\infty} f(x,y) \, dy \quad x \in S_1$$ 
+
+$$f_Y(y) = \int_{-\infty}^{\infty} f(x,y) \, dx, \quad y \in S_2 $$
+where $S_l$ and $S_2$ are the respective supports of $X$ and $Y$. 
+
+### Expectation
+
+_Definition_
+
+The expected value of a continuous random variable $X$ can be found from the joint p.d.f of Xand Y by: 
+$$ E(X) = \int_{-\infty}^{\infty}\int_{-\infty}^{\infty} x f(x,y) \,dxdy $$
+
+Similarly, the expected value of a continuous random variable $Y$ can 
+be found from the joint p.d.f of X and Y by: 
+$$ E(Y) = \int_{-\infty}^{\infty}\int_{-\infty}^{\infty} y f(x,y) \,dydx $$
+
+
+---
+---
+<h2 align='center'> Geometric Difference <h2>
+
+- [Divergences](https://statweb.stanford.edu/~souravc/Lecture2.pdf)
+  - Bregmean divergence
+    - f-divergence
+      - Jessen Shannon divergence
+  - IPM(Witness function)
+    - Wasserstein divergence
+      - Kantrovich-Rubinstein duality
+
+Refrence
+- http://www.stat.yale.edu/~yw562/teaching/598/lec06.pdf
+- https://hal.inria.fr/inria-00542337/document
+- https://arxiv.org/pdf/1711.05914.pdf
+
+![image](/images/Prob/dist_geo_1.png)
+https://hal.inria.fr/inria-00542337/document
+
+---
+## [1.Bregman divergence](http://mark.reid.name/blog/meet-the-bregman-divergences.html)
+
+A general class to measure "difference" between two data points. 
+
+Bregman diveregnce is defiend by the equation below:
+
+$$ D_F(x || y) =  F(x) - [F(y) + \langle \nabla F(y) , (x-y) \rangle]$$
+
+where $\langle, \rangle$ means inner product and $F: \Bbb{R}^n \to \Bbb{R}$ which is convex.
+
+It is the difference between the function and 1st order approximation of the function at $y$, when evaluated at $x$.
+
+<p align='center'>
+![image](/images/Prob/pd_d_b_1.png)
+</p>
+
+Bregman divergence are used as a 'sort-of' distance function. Due to the convexity of our stating function, the 1st-order Taylor approximation(tangent or hyperplane) will always lie below the function.
+
+This means $D(x||y) \geq 0 , \forall x, y $
+
+But it's not true distance metrics because they are not symmteric and follow the triangle inequality.
+
+---
+### Intuition
+
+어느 한쪽을 기준했을때 다른쪽과의 차이점을 계산해보자
+
+
+### Examples : Square Norm, Squared Euclidean Distances
+
+If $F(x) = ||x||^2$, which is a convex function, then the Bregman divergence would be :
+
+$$ D_F(x||y) = ||x||^2 - ||y||^2 - \langle \nabla F(y), (x-y)\rangle \\ $$
+$$ = ||x||^2 - ||y||^2 - \langle 2y, (x-y)\rangle \\ $$
+$$ = ||x||^2 - ||y||^2 - 2\langle y, x\rangle \ + 2||y||^2 \\ $$
+$$ = ||x||^2 + ||y||^2 - 2\langle y, x\rangle \\ $$
+$$ = ||x-y||^2 $$
+
+### Useful Properties of Bregman Divergences
+
+- Bregeman Projections
+  - can be used to project vectors onto convex sets
+- Pythagorean Theorem
+
+---
+---
+## 2.f-divergence
+
+Measure the differences between two distribution with a specific convext function $f$ called generator function.
+
+$$ D_f(p||q) = \int_{\mathcal{X}} p(x) f(\frac{p(x)}{q(x)}), dx$$
+
+where $f$ is a convex and $f(1) = 0$.
+
+---
+---
+## 2-1.KLD (Relative Entopy)
+
+### [Derivation from bregman div](https://nzw0301.github.io/2018/04/KL_as_Bregman)
+
+When $F(p) = \sum_i p_i log(p_i)$,which is the negative shannon entorpy,  Bregman diveregnce is equivalent to KLD.
+
+the convex function F(x) is called negative entropy, where the point $ \text{x} $ are confined to the probability simplex $\Delta_x$, which is simple the convex set defined as $\Delta_x = \text{x} : x_i \geq 0, \sum_i^n x_i = 1$.
+
+$$ D_F(x || y) = \sum_i (x_i log(x_i)) - \sum_i (y_i log(y_i)) - \langle log(y) + \boldsymbol{1}, x-y \rangle \\ $$
+$$ = \sum_i (x_i log(x_i)) - \sum_i x_i log(y_i) - \sum_i x_i + \sum_i y_i \\$$
+$$ = \sum_i^n x_i \log{\frac{x_i}{y_i}} \\ $$
+
+### Derivation from f-divergence
+
+If $f(x) = xlogx$, f-divergence becomes KLD.
+
+### Caveat
+
+Defined only for disributions $P,Q$ such taht $P_i = 0 \implies Q_i = 0$
+
+---
+### Intuition1
+
+두 distribution의 차이를 entropy를 통해 확인해보자.
+두 정보의 평균량의 빼되 하나를 기준 삼아서 빼자. 하를 기준삼아서 빼기때문에 KLD는 anti-symmetric할수 밖에없다.
+
+P를 Q로 추정하는데 치뤄야하는 직관적인 Penalty.
+
+
+$$ \sum_{x_i} -P(x_i)logQ(x_i) - (-P(x_i)logP(x_i)) $$
+
+where $ -P(x_i)logQ(x_i)$ is Cross entropy and $-P(x_i)logP(x_i))$ is just entropy.
+
+### Intuition2
+Compression loss to find Optimal Compression Scheme
+
+---
+
+### Connection with MLE
+
+Doning MLE is essentially maximzing cross entropy.
+
+
+
+
+---
+---
+## 1-3.JSD
+
+### Intuition
+정보량의 빼되 둘의 평균적인 정보량을 고려했을 때 차이가 얼마나 나오는지 보도록 하자
+
+$$ JSD(P||Q) = \frac{1}{2} KL(P||M) + \frac{1}{2} KL(Q||M) $$
+
+where $M = \frac{1}{2}(P+Q)$
+
+$$ JD(X||Y) = H[(X+Y)/2] - (H[X] + H[Y])/2 $$ : ??
+---
+## 1-4.Total Variation KTV (Kolmogorov totla variation distance)
+
+From f-divergence, when $f(x) = |x-1|/2$.
+$$V(P,Q) = \int |p-q|/. $$
+
+---
+## 1-5.Hellinger distance
+
+From f-divergence, when $f(x) = (\sqrt{x}-1 )^2$ gives the square of the Hellinger distance.
+$$H^2(P,Q) = \int(\sqrt{p} - \sqrt{q})^2$$
+
+---
+## Chi-squared divergence
+
+From f-divergence, when $f(x) = (x-1 )^2$,
+$$ \mathcal{X}^2(P||Q) = \int (p-q)^2 /q$$
+
+---
+alpha-divergence
+
+
+
+## 1.General Distance between probability measures
+
+Typical Distances between two probabilty measures definition:
+
+  $d(\mu, \nu) = sup\{ | \int f d\mu - f d\nu | : f \in D\} $
+  where $D$ is some class of functions.
+
+## 2.Bregmean divergence
+
+---
+### [Total Variance Distance](https://ocw.mit.edu/courses/mathematics/18-650-statistics-for-applications-fall-2016/lecture-slides/MIT18_650F16_Maximum_LE.pdf)
+
+보통 차이가 양수가 되도록해서 측정하는 Distance
+
+_Definition_
+
+$$TV(P_{\theta}, P_{\phi}) = \max_{A \subset E} |P_{\theta}(A) - P_{\phi}(A)| $$
+
+More formal one
+
+$ \mathcal{B}$ denote the class of Borel Stes. and Class of function $ \mathcal{D} = \{1_A : A \in \mathcal{B} \} $
+
+$$ TV(\mu, \nu) = \sup_{A \in \mathcal{B}} | \mu(A) - \nu(A)| $$
+
+Note that this ranges in [0;1]. Clearly, the total variation distance is not restricted to the probability measures on the real line, and can be de ned on arbitrary spaces. 
+
+
+_Example_
+
+Assume that $E$ is discrete (i.e., finite or countable). Therefore X has a PMF.
+
+$ P_\theta(X=x) = p_\theta(x) $ for all $x \in E$.
+
+The total variance distance between $P_\theta$ and $P_\theta'$ is a simple function of the PMF's $p_\theta$ and $p_{\theta`}$ : 
+$$ TV(P_\theta ,P_\theta') =  \frac{1}{2} \sum_{x\in E} |p_\theta(x) - p_{\theta'} (x)| $$
+
+Assume that $E$ is continuous. $X$ has a density $P_{\theta}(X \in A) = \int_A f_\theta (x) \,dx $ for all $ A \subset E$.
+
+$$ TV(P_\theta ,P_\theta') =  \frac{1}{2} \int_{x\in E} |p_\theta(x) - p_{\theta'} (x)| \, dx $$
+
+
+_Properties_
+1. Symmetric
+$$ TV(P_\theta ,P_\theta') = TV(P_\theta', P_\theta) $$
+2. Positive 
+$$ TV(P_\theta ,P_\theta') \geq 0$$
+3. definite
+$$ TV(P_\theta ,P_\theta') = 0 \implies P_\theta  = P_\theta' $$
+4. Triangle Inequailty
+$$ TV(P_\theta ,P_\theta') \leq TV(P_\theta ,P_\theta'') + TV(P_\theta'' ,P_\theta') $$
+
+_Application_
+
+Super Resolution에선 주변부 픽셀의 값과의 차이를 계산
+
+An estimation strategy: Build  an  estimator $\hat{TV(P_{\theta}, P_{\phi})}$ for  all $\theta \in \Theta $. Then  find $\hat{\theta}$ that minimizes the function $\theta \to  \hat{TV(P_\theta, P_\theta') } $.  
+  - problem: Unclear  how  to  build $ \hat{TV(P_\theta, P_\theta') }$.
+
+### KLD
+
+## Witness function(IPM, Integral Probability Metrics)
+
+_Definiton_
+
+IPM is the difference between the estimators of these two measures. It defines a critic function $f$, which belongs to a specif funcion class $\mathcal{F}$. It is defined as a maximal measure between two arbitrary distributions under the frame of $f$. 
+
+![image](/images/Prob/pd_d_t_1.png)
+![image](/images/Prob/pd_d_t_1.png)
+
+In a compace space $\mathcal{X} \subset R^d $, let define probability measure $\mathcal{P}(\mathcal{X}) $ and $p_{data}, p_{g} \in \mathcal{P}(\mathcal{X}) $
+
+
+$$ d_{\mathcal{F}} (p_{data}, p_g) = \sup_{f \in \mathcal{F}} \Bbb{E}_{ x\sim p_{data}} [f(x)] -  \Bbb{E}_{x\sim p_{g}} [f(x)]$$
+
+_Alternative Representation_
+
+Function class를 통해서 IPM을 reformulte할 수 있음. v의 범위가 IPM의 semantic meaning을 결정함. 
+
+$$ \mathcal{F}_{v,w} = \{ f(x) = <v, \Phi_w(x)> : v \in R^m, \Phi_w(x) : \mathcal{X} \to R^m \} $$
+
+$$ d_{\mathcal{F}} (p_{data}, p_g) = \sup_{f \in \mathcal{F}} \Bbb{E}_{ x\sim p_{data}} [f(x)] -  \Bbb{E}_{x\sim p_{g}} [f(x)] \\ $$
+$$ = \max_{w \in \Omega, v} <v, \Bbb{E}_{x \sim p_{data} } \Phi_w(x) -  \Bbb{E}_{x \sim p_g} \Phi_w(x)>$$
+$$ = \max_{w \in \Omega}\max_{v} v, \Bbb{E}_{x \sim p_{data} } \Phi_w(x) -  \Bbb{E}_{x \sim p_g} \Phi_w(x)>$$
+
+### Variants of IPM
+
+1. Wasserstein metric
+
+Joint distribution 중 d(x,y)의 기댓값을 가장 작게 추정한 값. 두 확률분포의 연관성을 측정하여 거리의 기대값이 가장 작을 떄의 distance
+
+$$ W(P, Q) = \inf_{\gamma \in \prod(P,Q)} \int d(x,y) \, \gamma(dxdy) \\ $$
+$$ = inf_{\gamma \in \prod(P,Q) } \Bbb{E}_{\gamma} [d(X,Y)]$$
+
+
+
+
+2. Kolmogorov-Smirnov Distance
+3. MMD
+4. Fisher Metric
+
+---
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h1 align='center'> 4. Probability Theorems <h1>
+
+## Rules
+
+1.Sum Rule
+
+2.Product Rule
+
+
+3.Bayes Theorem
+  - Draw some conclusion(Inference) of unobserved(latent) random variables given that we have observed other random vraiables.
+  $$ p(x|y) = \frac {p(y|x)p(x)} {p(y)}$$
+  $ p(y) = $ evidence
+  $$ p(y) = \int p(y|x)p(x) \, dx = \Bbb{E}_X[p(y|x)]$$
+  - Assumption
+    - prior
+      - subjective prior knowledge about unobserved random variable(x)
+        - non-zero pdf라고 적절한 가정을 둠
+      - choose any pror that makes sense to us
+    
+    - likelihood
+      - relatioship between x and y describes how x and y are related
+      
+    - posterior
+      - what we know about x after having observed y
+      - It is possible to focus on some statistic of the posterio(maximum of the posterior)
+      - can be used within a decision making system
+
+    - evidence/marginal likelihood
+      - Normalization역할
+      - Bayesian model selction에서 중요한 역할
+
+
+
+
+
+
+## Inequality
+
+1.Markov Inequality
+
+It provides probabilistic upper bound that the realization of a random variable exceeds a given threshold.
+
+$X$ is a random variable s.t $X \geq 0$ and $\Bbb{E}[X] < \infty$,  
+then for any $\delta > 0$ following holds:  
+$ P(X\geq \delta) \leq \frac{\Bbb{E}[X]}{\delta} $
+
+
+[Proof1](https://statlect.com/fundamentals-of-probability/Markov-inequality)
+
+[Proof1](http://www.maths.qmul.ac.uk/~ig/MTH5118/Notes12-09.pdf)
+
+Define $\eta \case $
+
+
+1.Chebyshev's Inenquality
+
+$ \Bbb{E}[X]=\mu < \infty, Var(X)=\sigma^2 < \infty $, then for any $\epsilon >0 $  
+$ Prob(|X - \Bbb{E}[X] | \geq \epsilon) \leq \frac{Var(X)} {\epsilon^2} $
+
+---
+<h1 align='center'> Assymptotic Theory </h1>
+
+# 1.Stochastic Sequences
+- Why sequences of RVs are important:
+  - Factorizaing complex random variables $X$ into simpler one $X_n$
+    - approximating random variables are arranged into ${X_n}$
+    - [Lebesgue Intergral of Expexted value](https://statlect.com/fundamentals-of-probability/expected-value-and-Lebesgue-integral)
+
+  - In stat theory, $X_n$ is often an estiamte of an unknown quantity whose value and whoe properties depend on the sample size $n$.
+    - can analyze the properties of ${X_n}$ assymptotically ($n \rightarrow \infty$)
+    - In this case ${X_n}$ is a sequence of estimates and analyze the properties of a limit of ${X_n}$.
+    - hope that a large sample(observations) and an infinite sample(the limit of $X_n$) have a similar behaviour.
+
+  - In many applications, random variables are observed through time.
+    - In this case ${X_n}$ is sequence of observations with time-index.
+
+
+
+- Idependent seqeunces
+
+  - ${X_n}$ is an indepedent sequence of random variables if every finite subset of ${X_n}$ is a set of [mutually independent random variables](https://statlect.com/fundamentals-of-probability/independent-random-variables#mutual).
+
+- Identiacally distributed sequences
+  - Let ${X_n}$ be a sequence of random variables. Denote $F_n(x)$, the distribution of a generic element of the sequence.
+  - ${X_n}$ is a sequence of identically distribtued random variables if
+  - $ \forall x \in \Bbb{R}, \forall i,j \in \Bbb{N} , F_i(x) = F_j(x)$
+
+- IID sequences
+  - ${X_n}$ is sequence of IID random varaiables if ${X_n}$ is both a sequence of independnet random variables and a sequence of identically distributed random variables.
+
+
+- (Strictly) Stationay sequences
+  - first group of $q$ succeisvie terms of the sequnce $ X_{n+1} ,.. ,X_{n+q}$
+    - the joint disribution of frist group, $F_{n+1, ..., n+q}(x_1, ..., x_q)$
+  - second group of $q$ succeisvie terms of the sequnce $ X_{n+k+1} ,.. ,X_{n+k+q}$
+     - the joint disribution of second group, $F_{n+k+1, ..., n+k+q}(x_1, ..., x_q)$
+
+  - The sequence ${X_n}$ is (Strictly) stationary iff $F_{n+1, ..., n+q}(x_1, ..., x_q) = F_{n+k+1, ..., n+k+q}(x_1, ..., x_q)$ for any $n, k, q \in \Bbb{N} $ and for any vector $(x_1, ..., x_q) \in \Bbb{R^q}$.
+
+  - a sequence is stationay if f two random vector $[X_{n+1},.. X_{n+q}]$ and $[X_{n+k}, ..., X_{n+k+q}]$ have the same distribution.
+
+  - stationarity is weaker than IID.
+    - IID $\to$ stationary
+    - stationary $\not\to$ IID
+
+
+- Weakly Stationary(Covariance statioanry) sequences
+  1. $\exists \mu \in \Bbb{R} : E[X_n] = \mu, \forall n >0$   
+  2. $\forall j \geq 0, \exists \gamma_{j} \in \Bbb{R} : Cov[X_n, X_{n-j}] = \gamma_j,  \forall n \gt j$
+  
+  - Property(1) means all the RVs have the same mean.
+  - Property(2) means that
+    - cov between $X_n$ and the term located before $j$ , $X_{n-j}$ is always the same, irrepective of how $X_n$ has been chosen. 
+    - all the random varaibles have the same variance 
+      - $\exists \gamma_0 \in \Bbb{R} : Cov[X_n, X_n] = Var[X_n] = \gamma_0, \exists n \in \Bbb{N}$
+
+  - Strictly Stationary imlies the weak stationary only if $E[X_n]$ and all the $Cov[X_n, X_{n-j}]$ exsita nd finite.
+  - weak stationary(imposes restriction on the first and second moments) not imply strict starionary(imposes restriction on the whole distribution).
+
+
+  
+## Storchasti Covergence
+
+- LLN
+
+A way to explain how the average of large sample of iid rv will be close(converge) to their mean.
+
+If the distribution of the i.i.d sample $X_1, ..., X_n $is such that $X_1$ has finite expectation, i.e $|EX_1| < \infty $, then the sample average
+$$ \bar{X_n} = \frac{X_1 + ... X_n} {n} \to E[X_1]$$
+coverges to its expectation in probability, which means that for any arbitrarily small $\epsilon >0 $,
+$$ P(| \bar{X_n} - E[X_1] | > \epsilon ) \to 0 \quad \text{as} \quad n \to \infty$$
+
+[Proof](http://www.maths.qmul.ac.uk/~ig/MTH5118/Notes12-09.pdf)
+
+Let $\bar{X} = \frac{1} {n} \sum_{1}^{n} X_i $. 
+
+$ \Bbb{E}[\bar{X}] = \Bbb{E} [\frac{1} {n} \sum_{1}^{n} X_i] = \frac{1} {n} \Bbb{E} [\sum_{1}^{n} X_i] = \frac{1}{n} (n\mu)  = \mu$
+
+By Chebyshev's Inequailty, 
+$$ Pr(|\bar{X_n}- \mu | ) \leq \frac{Var(\bar{X_n})}{\epsilon^2} \\ $$
+$$ = \frac{Var( \frac{1} {n} \sum_{1}^{n} X_i )}{\epsilon^2} \\ $$
+$$ = \frac{ (\frac{1}{n})^2 Var( \sum_{1}^{n} X_i )}{\epsilon^2} \\ $$
+$$ = \frac{ (\frac{1}{n})^2 n \sigma^2}{\epsilon^2} \\ $$
+$$ = \frac{ \sigma^2}{n\epsilon^2} \to 0 \quad \text{As} \quad n \to \infty $$
+
+
+- CLT
+
+A way to approximate the probability of the sample average. CLT를 따르면 샘플의 합도 RV이고 개수가 늘어날수록 가우시안에 가까워짐.
+
+![image](/images/Prob/clt_1.png)
+
+Statement of Theorem
+
+If the distibution of the i.i.d smaple $X_1, ..., X_n$ is such that $X_1$ has finite expectation and variance, i.e. $|E[X]| <\infty Var(X) < \infty $, then
+$$ \sqrt{n} (\bar{X_n} - E[X_1]) \stackrel {d} {\to}  N(0, \sigma^2) 
+\quad \text{as} \quad
+n \to \infty $$
+
+which means that for any interval $[a,b]$,  
+$$ P( \sqrt{n} ( \bar{X_n} - E[X_1] ) \in [a,b] ) \to \int_{a}^{b} \frac{1}{\sqrt{2\pi}\sigma} \exp^{- \frac {x^2} {2\sigma^2}} \, dx$$
+
+
+Here $ \stackrel { d } {\to} N(0, \sigma^2) $ indicates [convergence in distribution](https://en.wikipedia.org/wiki/Convergence_of_random_variables#Convergence_in_distribution) to a centered (i.e, zero mean) normal with standard deviation $ \sigma $.
+
+Proof
+- MGF or [characterisic function](http://noahgolmant.com/writings/derivationsunivariatemultivariate.pdf)(https://angeloyeo.github.io/2020/01/10/CLT_proof.html)
+
+
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.stats import gaussian_kde, poisson, binom, norm, chi2
+
+fig, axes = plt.subplots(2, 2, figsize=(10, 6))
+plt.subplots_adjust(hspace=0.4)
+axes = axes.flatten()
+ns = [1, 2, 4, 8]
+dom = list(range(9))
+
+for ax, n in zip(axes, ns):
+    b = binom(n, 0.5)
+    ax.bar(dom, b.pmf(dom), alpha=0.6, align='center')
+    ax.set(xlim=(-0.5, 8.5), ylim=(0, 0.55),
+           xticks=list(range(9)), yticks=(0, 0.2, 0.4),
+           title=f'$n = {n}$')
+
+plt.show()
+```
+
+--- 
+## Empirical Distribution
+
+EDF(Empirical distribution function) can be used to describe a sample of obersevation of a given variable.
+
+### _Definiton_
+
+Let $\xi_n = [x_1, ..., x_n]$ be a sample of size $n$, where
+The EDF of the sample $\xi_n$ is the function $F_n : \Bbb{R} \to [0,1]$ defined as
+
+$$ F_n(x; \xi_n) = \frac{1}{n} \sum_{i=1}^{n} 1_{\{x_i \leq x\}} $$
+where $ 1_{\{x_i \leq x\}}$ is indicator function that is equal to 1 if $x_i \leq x$ and 0 otherwise.
+
+In other words, the value of the EDF at a given point $x$ is obtained by:
+1. counting the number of observartions that are less than or equal to $x$;
+2. dividing the number obtained by the total number of observationms, so as to obtain the propotional of observation that is less than or equal to $x$.
+
+
+### _Example_
+
+observer a sample made of four observations:
+$\xi_4 = [x_1=3, x_2=2,  x_3=5,  x_4=2] $
+$$ F_4(4) = \frac{1}{4} \sum 1_{\{x_i \leq 4\}} \\ $$
+$$ = \frac{1}{4} (1_{\{x_1 \leq 4\}} + 1_{\{x_2 \leq 4\}} + 1_{\{x_3 \leq 4\}} + 1_{\{x_4 \leq 4\}} ) \\ $$
+$$ = \frac{1}{4} (1+ 1+ 0 + 1) = 3/4$$
+
+
+### _Thm_
+
+The EDF is the distribution function of a discrete variable  
+Let $x_{1}, ..., x_n$ sample observations ordered from the smallest to the largest. Then EDF can be written as
+$$ 
+\begin{equation*}
+    F_n(x) = \begin{cases}
+               0               & x < x_1\\
+               1/n     & x_1 \leq x< x_2\\
+               2/n   & x_2 \leq x < x_3 \\
+               .                        \\
+               .                        \\
+               .                        \\
+               n-1/n  & x_{n-1} \leq x < x_{n} \\
+               1       & x \geq x_n
+           \end{cases}
+\end{equation*}
+$$
+This function flat everwhere except at sample points. Define a discrete ranodm variable $Y_n$ that can take any one of the values $x_1, ..., x_n $ with probabiliity $\frac{1}{n}$. Then the pmf hold following:
+
+$$ 
+\begin{equation*}
+    P_{Y_n}(y) = \begin{cases}
+               1/n   & y=x_1\\
+               1/n   & y=x_2\\
+               .                        \\
+               .                        \\
+               .                        \\
+               1/n  & y=x_n \\
+               0       & \text{otherwise}
+           \end{cases}
+\end{equation*}
+$$
+
+
+### The Plug-in principle
+
+- Used to apporimately compute or estimate a feature of probability disribution(the expected value, the variance, a quantile) that cannot be computed exactly.
+Used in Monte Carlo simulation and bootstrapping.
+
+
+- a feature of a given distribution can be approximated by the same feature of the emprical distribution of a sample of observations draw from the given distribution
+
+- The feature of the emprical distribution is callled _a plug-in estimate of the feature of the given distribution_
+
+- a quantile of a given distribution can be approximated by the analogous quantile of the emprical distribution of a smaple of draws from the given distribution
+	
+
+- Aspytotic Properties
+  - Continuos Mapping Theorem
+
+- [Bootstrap](https://towardsdatascience.com/an-introduction-to-the-bootstrap-method-58bcb51b4d60)
+  - make inference about a estimate for a population parameter theta(such as population mean) on sample data
+
+## Stochastic Process
+
+- Stationary Processes
+  - SSS(Strict-sense stationary)
+	  - density function is constant with time
+			
+		- Jointly strict-sense stationary
+  - WSS(wide-sense stationary)
+    - autocorrelation
+		- autocovariance
+		- jointly WSS
+  - Ergodic Processes
+
+
+
+
+
+## Markov Chain
+
+- Markov Property: Given one term in the chain(the present), the subsequent terms(the future) are conditionally independent of the previous terms(the past)
+
+_Definition_
+
+${X_n}$ is said to be a Markov Chain if and only if any given term of the sequence X_n is imdependent of all terms preceding $X_{n-1}$ conditional on $X_{n-1}$.
+
+$$ F(x_n | x_{n-1}, ... x_1) = F(x_n | x_{n-1}) $$
+where $F$ denotes a conditional distribution function.
+
+### State space
+
+The state space $S$ of a Markov chain ${X_n}$ is the set of all possible realizations of the terms of the chain. In other words, for any given term $X_n$, the support of $X_n$ is included in $S$.
+
+### Markov chains with a finite state space
+
+$$ S = {s_1, ..., s_J} $$
+the terms of the chain can take one of $J$ values $ s_1, ..., s_J$.
+
+_Time-homogeneity_
+
+Specify an initial distribution for the first value of the chain, that is, a $1 \times J$ vector of initial probabilities $pi_{1}$ and impose
+$$ P(X_1 = s_1) = \pi_{11} ,... , P(X1=s_J) = \pi_{1J} $$
+
+Then, we can choose a $J\times J$ transition probability matrix $P$ (a matrix such that each of its rows is a vector of probabilities) and impose
+$$ P(X_n=s_j | X_{n-1}=s_i) = P_{ij} $$
+
+The assumption that $P$ is equal for all n is called time-homogeneity (think of the index n as a measure of time).
+
+$$ \pi_n = \pi_1 P^n $$
+$$\pi_2 = \pi_1 P $$
+$$\pi_3 = \pi_2 P = (\pi_1 P)P = \pi_1 P^2 $$
+
+_Stationary distribution_
+$$ \pi_n = \pi_{n-1} = \pi \tag{1}$$
+If there is an initial distribution $pi $ such that the distribution of all the terms of the chain is equal to the initial distribution, then $\pi $ is called a stationary distribution (or invariant distribution) of the chain.
+$$ \pi_n = \pi_{n-1} P \tag{2} $$
+$$ \text{(1), (2)} \to \pi = \pi P$$
+
+---
+<h1 align='center'> Statisticla Inference(Inferential Statistics) </h1>
+
+- Classical Methods
+  - Point Estimation
+	- Interval Estimation(Confidence Interval)
+	- Hypothesis Testing
+	- Linear Regression
+- Bayesian Inference
+
+Estimation
+
+DL참조
+
+# Hypothesis Test
+
+	• p-value
+	• t-test
+
+## 가설 검정
+
+_가설이란?_ : 진위(T/F)의 판정이 요구되는 주의, 주장
+
+_가설검정(Testing Hypotesis)_ : 검토해서 정한다. Hypo : 부족한 These : 추론 es : 복수형
+
+## 귀무가설 vs 대립가설
+인간은 Nature로 부터 제공받는 정보(보통 Random Variable)을 근거로 귀무가설을 채택하거나 기각한다
+
+$H_o$ : 귀무가설 (Null hypothesis) , 천동설
+$H_1$ : 대립가설 (Alternative ) , 지동설
+
+천동설이 아니면 지동설일 수 밖에 없다.
+
+## Errors 
+
+<table>
+<tbody>
+  <tr>
+    <td> 인간\Natrue </td>
+    <td> H_o is true </td>
+    <td> H_o is false </td>
+  </tr>
+  <tr>
+    <td> Accept H_o </td>
+    <td> 0 </td>
+    <td> Type 2 error </td>
+  </tr>
+  <tr>
+    <td> Reject H_o </td>
+    <td> Type1 error </td>
+    <td> 0 </td>
+  </tr>
+</tbdoy>
+</table>
+
+- Type 1 Error(진보의 에러, 더 심각한 에러)
+  - H_0=True but Reject H_0
+  - 옛날 약을 써야하는데 신약을 써서 손해
+  - 무죄를 유죄로 판단했을 때
+- Type 2 Error(보수의 에러, 덜 심각한 에러)
+  - 새로운 약을 써야하는데 옛날 약을 써서 손해
+- 판사가 Type 1 Error를 절대로 하지 않으려면 모든 이를 무죄로 처리하면 됨
+  - 무죄인 사람을 유죄로 판명하는건 매우 심각한 문제
+  - 따라서 귀무가설은 Reject하지 않는게 원칙
+    - 즉 H_0을 기각할만한 뚜렷한 반증이 없다면 H_0을 기각하지 않는다
+    - 따라서 새로운 주장은 대립가설로 놓는다
+        - Reject하는게 당연하다고 보는 것
+        - 그럼에도 알아보았더니 귀무가설이 Reject된다면 나의 주장이 받아들여짐
+
+## Significane level
+
+---
+<h1 align='center'> Graphical Modeling </h1>
+
+
+
+
+- Markov Property
+
+Probability of an Object to be in certain state only depends on the previous state.
+
+[Markov Blanket in Bayesian Network](https://www.quora.com/Could-you-please-define-the-concept-of-a-Markov-blanket-to-someone-who-has-no-background-in-statistics)
+
+<p align='center'>
+![image](/images/Prob/gm_m_1.png)
+
+- The set of all paraents, children and children's other parents nodes of a certain node A
+- Markov Blanket is all you need to predict the behaviour of that node
+  - It seperates the node from all the variables that do not depend on him or he doesn't depend from
+
+
+
+
+---
+---
+---
+
+Partition $A$ 
+Mutual exclusive with $A_1, ..., A_n$
+
+then
+$$ P(A) = P(A\cap A_1) + ... + P(A\cap A_n) \\ $$
+$$ = \sum P(A|A_i)P(A_i) $$
+
+Combinatorial Anaylsis
+
+1. Permutation
+
+line arrangeemnt(order) of $n$ differnet objects.
+
+$$ n \times (n-1) \times .. 1 = n!$$
+
+$$0! = 1$$
+
+$r$ out of $n$ objects $(n \geq r)$
+
+$$ n \times (n-1) \times .. (n-r+1) = nPr = \frac{n!}{(n-r)!}$$
+
+Group permutation
+
+$$ n = n_1 + n_2 + ... + n_k $$
+$$ 10 = (R=5) + (W=3) + (B=2) $$
+중복인걸 하나로 처리함
+$$ \frac{n!}{n_1! n_2! ... n_k!}$$
+
+Circular Permutation
+
+순서가 하나씩 shift뒤어도 똑같음
+
+$$ \frac{n!}{n} $$
+
+직사각형인 경우 방향성이 있음
+
+$$ \frac{10!}{10} \times 5 $$
+
+
+2. Combination
+
+Select r objects out of n ones, during selction don't care about order. 따라서 한뭉치로 취급할 수 있게 $r!$로 나눠준다.
+
+$$ nCr = \frac{nPr}{r!} = \begin{pmatrix} n \\ r \end{pmatrix} $$
+
+$$ r <n,m $$
+$$ \begin{pmatrix} n+m \\ r \end{pmatrix} = \sum_{k=0}^{r} \begin{pmatrix} n\\ k \end{pmatrix} \begin{pmatrix} m \\ r-k \end{pmatrix}$$
+
+
+남학생 여학생 배반사건으로 볼 수 있음
+
+
+3. Binomial Theorem
+
+$$(a+b)^n = A_0a^n + A_1a^{n-1}b   + b^n  \\ $$
+
+$$ = \sum_{k=0}^n \begin{pmatrix} n \\ k \end{pmatrix} a^{k}b^{n-k} \\ $$
+$$ = \sum_{k=0}^n \begin{pmatrix} n \\ k \end{pmatrix} a^{n-k}b^{k} $$
+
+$$f(x) = (1+x)^n = \sum \begin{pmatrix} n \\ k \end{pmatrix} x^k $$
+
+$$ x=1 \implies 2^n = \sum_{k=0}^n  \begin{pmatrix} n \\ k \end{pmatrix} \tag{1}$$
+$$ x=-1 \implies 0 = \sum_{k=0}^n  \begin{pmatrix} n \\ k \end{pmatrix} (-1)^k \tag{2} $$
+
+If (1) +(2) : 짝수번째 : $ nC2 + nC4 +...  = 2^{n-1}$
+If (1) -(2) : 홀수번째 : $ nC1 + nC3 +... = 2^{n-1} $
+
+$$ f'(x) = n(1+x)^{n-1} = \sum_{k=0}^n k  \begin{pmatrix} n \\ k \end{pmatrix} x^{k-1} $$
+
+$$ x=1 : n2^{n-1} = \sum_{k=0}^n k  \begin{pmatrix} n \\ k \end{pmatrix} = nC1 + 2 \cdot nC2 + 3 \cdot nC3 + ... $$
+
+
+$$ f''(x) = n(n-1)(1+x)^{n-2} = \sum_{k=0}^n k(k-1)  \begin{pmatrix} n \\ k \end{pmatrix} x^{k-2} $$
+
+This is used for derivation of B(n,p) 
+
+- Power series 
+
+If $|x| <1 $  
+$ f(x) = 1 + 2x + 3x^2 + 4x^3 + ... $   
+$ xf(x) = 0 + 1x + 2x^2 + 3x^3 + ... $
+
+$ (1-x)f(x) = 1 +x + x^2  ... = \frac{1}{1-x} $
+
+$ g(x) = \sum_{k=0}^{\infty} x^k = \frac{1}{1-x}  $
+
+$ g'(x) = \sum_{k=0}^{\infty} kx^{k-1} = f(x)= (\frac{1}{1-x})'  $
+
+
+4. Stirling's formula
+
+$$ n! \approx \sqrt{2\pi n} (\frac{n}{e})^n$$
+
+처음에는 차이가 크지만 커질수록 그 차이가 1%미만이 된다.
+
+
+5. Reliability
+
+duration of useful functioning of system
+
+$R(t) :$ Probability that a system will be functioning at time $t$.
+
+## Series Connection
+
+Components(Moduels) : C_1, C_2,...
+
+Assume that all modules are independent
+
+$$ R(t) = R_1(t)... Rn(t) = \prod_1^n R_i(t) $$
+
+전력계통 시스템은 Serial connection을 줄여야한다. 조금만 낮아도 금방 값이 줄어듬.
+
+## Parallel Connection
+
+R(t) at least 1 module functioning.
+
+execlude all mal-functioning case
+$ 1- (1-R_1)...(1-R_n) = 1 -\prod_1^n (1 - R_i(t))\$
+
+### Example
+
+Use the total probability with mutual exclusiveness
+
+1. C_3 functong at t
+$$R_X = P( R(t) | C_3 functioning ) $$
+
+2. C_3 mal-functionging at t
+$$R_Y = P( R(t) | C_3 mal-func ) $$
+
+$$ R = R_YR_3 + R_Y(1-R_3) $$
+
+$$ R_X = [1-(1-R_1)(1-R_2)] [1-(1-R_4)(1-R_5)] $$
+$$ R_Y = 1- (1-R_1R_4)(1-R_2R_5)$$
+
+$$ R= R_1R_4 + R_2R_5 + ...  + R_1R_2R_3R_4R_5$$
+
+R_1R_4만 동작하면 전체 동작 , 나머지 don't care
+R_2R_5만 동작하면 전체 동작 , 나머지 don't care ...
+
+
+8.
+
+## Poisson Dist
+
+X : number of bernoulli success in a time interval
+
+$$ P_X(x) = \frac {\lambda^x}{x!} e^{-\lambda}$$
+
+$E[x] = \sigma_x^2 = \lambda $
+
+
+## Exponential dist
+
+X : lifetime, decaying time
+$$f_X(x) = \lambda e^{-\lambda x } $$
+$$F_X(x) = \int_0^{x}\lambda e^{-\lambda t }\, dt \\ $$
+$$ = 1 - e^{-\lambda x} \\ $$
+$$ = P(X \leq x) $$
+최대 time x까지 생존 확률
+
+$$ E[X] = \frac{1}{\lambda} $$
+$$ \sigma_x^2 = \frac{1}{\lambda^2} $$
+
+### Properties
+
+1. Memoryless Properties:
+
+새로 생존할 시간은 기존까지 생존한 시간과는 상관없다 .
+
+difference equation -> discerete : solution의 형태 $a^k$ 
+- geometric dist : $p(1-p)^{k-1} $
+
+differential equation -> continous : solution의 형태 $e^x$
+- exponential dist : 
+
+Consider a system has not failed by time $t$, then $s\geq0$, 최대 $t+s$까지 생존.
+$P(X\leq t+s | X>t) = \frac{P(X\leq t+s \cap X>t)} {P(X>t)} \\ $
+$ = \frac{P(t<X \leq t+s)}{1 - P(X\leq t)} \\ $
+$ = \frac{F_X(t+s) - F_X(t)} {1 - F_X(t)} \\ $
+$$ = 1-e^{-\lambda s}  = F_X(s) $$ 
+
+2. Relation between ED and PD
+
+for a poisson dist with $\lambda$ per unit time,
+$P_X(x) = \frac{\lambda^x}{x!}e^{-\lambda} $
+
+for time interval t, : $\lambda \to \lambda t $
+
+$\Large P_X(x) = \frac{(\lambda t)^x}{x!}e^{-(\lambda t)} $
+
+$P_X(x=0) = e^{-\lambda t} $
+
+$P(\text{at least 1 event} ) = P_X(X\geq 1) = 1- P_X(0) = 1 - e^{-\lambda t}$
+
+ED의 CDF와 같은 형태 : t시간까지 생존  = t시간 동안 1번이상 event가 발생
+
+event와 event간의 시간간격으로 ED의 CDF를 이해할 수 있음
+
+time interval between events $\to$ exponential dist
+
+number of evnets in time interval $\to$ poisson dist
+
+poisson으로 표현되는 events들의 시간 간격은 exp dist로 표현된다.
+
+## Erlang Dist
+
+a generalization of exponential distribution.
+
+$X_k$ : time interval of $k+1$ successive events.
+
+k=2 : 2개의 X를 더함
+k=3 : 3개의 X를 더함
+
+k개이상 묶었을 때 시간간격이 얼마인지 모델링
+
+### k-order(Erlang-k)
+
+$$\Large f_{X_k} (x) = \frac{\lambda^k x^{k-1}}{(k-1)!} e^{-\lambda x}, (x\geq0) $$
+
+if $k=1 \to $ exp.dist.
+
+$$ \int_{0}^{\infty} \frac{\lambda^k x^{k-1}}{(k-1)!} e^{-\lambda x} \,dx = 1 $$
+
+$$ F_{X_k} (x) =  \int_{0}^{x} \frac{\lambda^k t^{k-1}}{(k-1)!} e^{-\lambda t} \,dt  \\ $$
+$$ = 1 - \sum_{j=0}^{k-1} \frac{(\lambda x )^j e^{-\lambda x}}{j!} $$
+
+### Expectation
+
+$$ E[X_k] = \int_{0}^{\infty} x \frac{\lambda^k x^{k-1}}{(k-1)!} e^{-\lambda x} \,dx  \\ $$
+$$ =  \int_{0}^{\infty} \frac{ (\lambda x )^k }{(k-1)!} e^{-\lambda x} \,dx $$ 
+$$ \lambda x = u \implies \frac{du}{dx} = \lambda $$
+
+$$ =  \frac{1}{\lambda} \int_{0}^{\infty} \frac{1}{(k-1)!} u^k e^{-u} \,du \\ $$ 
+
+$$ = \frac{1}{\lambda} \frac{k!}{(k-1)!} = \frac{k}{\lambda}$$ 
+
+Erlang-k 평균의 물리적 의미 : 
+
+각각의 구간은 exp.dist인데 이때 평균은 1/lambda이다. 그런데 Erlang-k의 평균을 계산하니 k/lambda이므로 exp.dist를 k개 더한 것과 같다.
+
+### Gamma Function
+
+$$ \Gamma(k+1) = \int_0^{\infty} u^ke^{-u} \, du  \\ $$
+$$ = [-e^{-u} u^k]_{0}^{\infty} + \int k e^{-u} u^{k-1} \, du \\ $$
+$$ k\{ [-e^{-u} u^{k-1}]_{0}^{\infty} + \int_0^{\infty} (k-1) e^{-u} u^{k-2} \, du\} \\ $$
+$$ = k(k-1)(k-2) ... 1 \int_{0}^{\infty} u^{0} e^{-u} \, du$$
+$$ = k! $$
+
+
+### Variance
+
+$$ E[(X_k)^2] = \int_{0}^{\infty} x^2 \frac{\lambda^k x^{k-1}}{(k-1)!} e^{-\lambda x} \,dx  \\ $$
+$$ = \int_{0}^{\infty} (\frac{1}{\lambda}) \frac{(\lambda x)^{k+1}}{(k-1)!} e^{-\lambda x} \,dx  \\ $$
+$$ =  (\frac{1}{\lambda})^2 \int_{0}^{\infty} \frac{1}{(k-1)!} u^{k+1} e^{-u} \,du \\ $$
+$$ = (\frac{1}{\lambda})^2 \frac{k+1!}{(k-1)!} = \frac{(k+1)k}{\lambda}$$ 
+
+$$E[(X_k)^2] - E[(X_k]^2  = \frac{k}{\lambda^2}$$ 
+
+## Uniform
+
+$$ f_X(x) = \frac{1}{b-a}, a\leq x \leq b $$
+### Expectation
+
+$$ E[X] = \frac{a+b}{2}$$
+
+$$ \sigma^2 = \int_a^b (\frac{1}{b-a}) x^2 \, dx - (\frac{a+b}{2})^2 = \frac{(b-a)^2}{12} $$
+
+### Application : Modeling quantization error
+
+카메라를 설치하고 사진을 수백장 찍으면 각 사진마다 픽셀은 실제로 noise에 의해 값이 다를 수 있다. 하지만 평균을 내어보면 noise는 상쇄되고 원래 찍고자 하는 값을 얻을 수 있다.
+
+분산은 신호의 평균 에너지의 크기
+
+delta를 조정함으로써 원래의 신호대비 노이즈(SNR을 통해서 표현)가 얼마인지를 알 수 있다.
+포토샵에서 사진을 저장할때 퀄리티를 조절할때 delta를 조정
+
+SNR : $\LARGE 10 \log(\frac{\sigma_s^2}{ (\frac{\Delta^2}{12})}) $ dB
+
+
+
+## Normal dist
+X : Continuous RVs for general cases
+
+Additive Noise(added to original signal) : Image sensor, audio signal, mobile channel
+
+
+$$ N_X(\mu_X, \sigma_X^2) $$
+
+$$ -\infty < x < \infty $$
+
+single-mode, symmetric
+
+\sigma_X^2 : \mu를 기준으로 크거나 작은 값이 발생할 가능성이 높아짐. 데이터의 분포라기 보다는, fidelity (원래의 신호에 충실한 정도)와 관련됨.
+
+\mu를 기준 시그널이라고 했을때 \sigma는 amplitude가 된다.
+
+
+$$ \frac{x-\mu_X} {\sigma_X} = z $$
+$$ \frac{dz}{dx} = \frac{1}{\sigma_X} $$
+$$ \int_{-\infty}^{\infty} \frac{1}{\sqrt{2\pi}} exp(-\frac{z^2}{2} ) \, dz \sim N_Z(0,1)$$
+$$ \int_{-\infty}^{\infty} \frac{1}{\sqrt{2\pi}} exp(-\frac{x^2}{2} ) \, dx  \int_{-\infty}^{\infty} \frac{1}{\sqrt{2\pi}} exp(-\frac{y^2}{2} ) \, dy \\ $$
+$$ = \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} \frac{1}{2\pi} exp(-\frac{x^2 + y^2}{2} ) \, dxdy $$
+$$ x=rcos\theta , y = rsin\theta $$
+$$ dxdy = |J| drd\theta $$
+
+$$ J = \begin{vmatrix} \frac{\partial x}{\partial r} & \frac{\partial x}{\partial \theta} \\ \frac{\partial y}{\partial r} & \frac{\partial y}{\partial \theta} \end{vmatrix} =  \begin{vmatrix} cos\theta & -rsin\theta \\ sin\theta & rcos\theta \end{vmatrix} = r$$
+
+$$ = \int_{0}^{2\pi} \int_{0}^{\infty} \frac{1}{2\pi} exp(-\frac{r^2}{2} ) r\, drd\theta \\ $$
+$$ = \int_{0}^{\infty} exp(-\frac{r^2}{2} ) r\, dr $$
+$$ \frac{r^2}{2} = t $$
+$$ = \int_{0}^{\infty}  exp(-t) \, dt  = 1$$
+
+$$ F_X(x) = P(X\leq x) =  \\ $$
+
+$$ \int_{-\infty}^{ \frac{x-\mu_X}{\sigma_X} } \frac{1}{\sqrt{2\pi}} exp(-\frac{z^2}{2} ) \, dz \sim N_Z(0,1) \\ $$
+$$ = P_Z (z \leq \frac{x-\mu_X}{\sigma_X})$$
+
+$$ F_Z(x) = P_Z(z \leq x) = \Phi(x) \\ $$
+$$ = \int_{-\infty}^{x} \frac{1}{\sqrt{2\pi}} e^{\frac{-z^2}{2}} \, dz$$
+
+$$ \Phi(x) + \Phi(-x) = 1 $$
+
+## Example
+
+$$ X \sim N(3, 3^2) $$
+$$ P(2 < X < 5) \xrightarrow{ Z = \frac{x-\mu_X}{\sigma_X} } P(-\frac{1}{3} < Z < \frac{2}{3} ) = \Phi(\frac{2}{3}) - \Phi(-\frac{1}{3}) = \Phi(\frac{2}{3}) + \Phi(\frac{1}{3}) -1 $$
+
+
+## Approximation of Binomial dist to Normal dist
+
+Factorial이 불편하니깐 gaussian으로 표현
+
+$$ X \sim B(n, p) \xrightarrow{\text{for large n }} N(np, np(1-p))$$ 
+$$ P(a \leq X \leq b) = \sum_{x=a}^{b} \begin{pmatrix} n \\ x \end{pmatrix} p^x (1-p)^{n-x} \implies P(\frac{a-np}{\sqrt{np(1-p)}} \leq Z \leq \frac{b-np}{\sqrt{np(1-p)}}) $$
+
+## Error function
+
+$erf(x)  = \frac{2}{\sqrt{\pi}} \int_{0}^{x} e^{-y^2} \, dy$
+$ N(0, \frac{1}{2} ) \to f(y) = \frac{1}{\sqrt{2\pi \frac{1}{2}}} e^{-\frac{y^2} {2 \cdot \frac{1}{2}}} = \frac{1}{\sqrt{\pi}} e^{-y^2} $
+
+0부터 \infty까지 합하면 1/2가 나오니깐 이를 1로 만들어주기 위해 2를 곱함.
+
+## Complementary erf(x)
+
+$$erfc(x) = \int_{x}^{\infty} \frac{2}{\sqrt{\pi}} e^{-y^2} \, dy = 1 - erf(x)$$
+
+$$ \Phi(x) = \frac{1}{2} + \frac{1}{2}erf(\frac{x}{\sqrt{2}}) $$
+$$ erf(x) = 2\Phi(\sqrt{2}x) - 1 $$ 
+
+$$ \Phi(x) = \int_{-\infty}^{x} \frac{1}{\sqrt{\pi}} e^{\frac{-y^2}{2}} \, dy = \frac{1}{2} + \int_{0}^{x} \frac{1}{\sqrt{2\pi}} e^{\frac{-y^2}{2}} \, dy $$
+
+
+## Multi-mode (GMM)
+
+$$ \alpha N_1 + \beta N_2 $$
+
+
+## Pascal Dist
+
+Generalized geometric distribution(첫번째가 성공했을떄 까지)
+
+
+X : the number of bernoulli trials until k-th success.
+
+k=1 \to geometric dist
+
+n번째에 k번째 success가 발생.
+
+$$ P(X=n) = \begin{pmatrix}n-1 \\ k-1  \end{pmatrix} p^{k-1} (1-p)^{(n-1) - (k-1) } p \\ $$
+$$ = \begin{pmatrix}n-1 \\ k-1  \end{pmatrix} p^{k} (1-p)^{n-k}, n=k, k+1, k+2,... $$
+
+
+$$ \sum_{n=k}^{\infty} \begin{pmatrix}n-1 \\ k-1  \end{pmatrix} p^{k} (1-p)^{n-k} = 1$$
+
+$$ 1-p = q $$
+$$ \sum_{n=k}^{\infty} \begin{pmatrix}n-1 \\ k-1  \end{pmatrix} (1-q)^{k} q^{n-k} =1 $$
+Use
+$$ \frac{1}{(1-q)^k} = \sum_{n=k}^{\infty} \begin{pmatrix}n-1 \\ k-1  \end{pmatrix}  q^{n-k} $$
+
+
+$$ E[X] = \sum_{n=k}^{\infty} \begin{pmatrix}n-1 \\ k-1  \end{pmatrix} n (1-q)^{k} q^{n-k} $$
+
+$$ \frac{d}{dq} = \sum_{n=k}^{\infty} \begin{pmatrix}n-1 \\ k-1  \end{pmatrix}  (n-k) q^{n-k-1} $$
+$$ q\frac{d}{dq} = \sum_{n=k}^{\infty} \begin{pmatrix}n-1 \\ k-1  \end{pmatrix}  (n-k) q^{n-k} $$
+
+...
+$$\therefore E[X] =  \frac{k}{p} $$
+
+$$ Var[X] = \frac{k(1-p)}{p^2} $$
+
+
+# Multiple RVs
+
+## Joint CDF of bivariate RVs
+
+
+Caretesian Product of Sample sapace \to Caretesian Product of Real line.
+$$ S_1 \times S_2 \to \Bbb{R} \times \Bbb{R} $$
+
+
+Joint CDF : $F_{XY}(x,y) \equiv P(X\leq x, Y \leq y) $
+
+Properties of $F_{XY}(x,y)$
+1. $0\leq F_{XY}(x,y) \leq 1$
+2. for $x_1 < x_2 , y_1<y_2 $ It is non-decreasing surface
+$ F_{XY}(x_1,y_1) \leq F_{XY}(x_1,y_2) \leq F_{XY}(x_2,y_2)$
+$F_{XY}(x_1,y_1) \leq F_{XY}(x_2,y_1) \leq F_{XY}(x_2,y_2)$
+$ F_{XY}(x_1,y_2) ? F_{XY}(x_2,y_1) $
+
+3. $$ F_{X}(\infty) = 1 $$
+$\lim_{x\to \infty, y \to \infty} F_{XY}(x,y) = P(X\leq \infty, Y \leq \infty) = 1$
+
+4. $\lim_{x\to -\infty} F_{XY}(x,y) = P(X\leq -\infty, Y \leq y) = 0$
+$\lim_{y\to -\infty} F_{XY}(x,y) = P(X\leq x, Y \leq -\infty) = 0$
+
+5. $ P(x_1 < X \leq x_2, Y \leq y) = F_{XY}(x_2, y) - F_{XY}(x_1, y)$
+
+6. $ P(x_1 < X \leq x_2, y_1 < Y \leq y_2) = F_{XY}(x_2, y_2) - F_{XY}(x_2, y_1)-F_{XY}(x_1, y_2) + F_{XY}(x_1, y_1)$
+
+## Ex5.1
+
+$F_X(a), F_Y(b)$ : Marginal CDF
+$ F_X(x) = F_{XY}(x, \infty) $
+$ F_Y(y) = F_{XY}(\infty, y) $
+$$ P(X>a, Y>b) = 1 - F_X(a) - F_Y(b) + F_{XY}(a,b)$$
+

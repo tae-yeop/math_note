@@ -1,0 +1,1253 @@
+---
+title: "Prob_Theory(1)"
+category: "Prob"
+date: "2026-01-01"
+---
+
+# Probability Theory
+
+
+<_details>
+
+- Overview
+  - Mathematical Structure : Probability and Probability Space
+
+- Random Variables, Vectors
+  - Definition
+  - Relationship
+    - Independence
+      - Conditional Indepedence
+    - Geometrical Interpretation
+      - Independence
+      - Inner Product
+  
+  - Transformations
+
+- Probability Measure and Distribution
+  - MGF
+  - Probability Measure Distatnce
+    - 
+
+- Probabiltiy Theomres
+  - Inequailities
+  
+- Statistical Properties
+  - Summary Statistics
+
+- Asymptotical Theory
+  - Stochastic Sequences
+  - Storchasti Covergence
+  - Theorems
+    - LLN
+    - CLT
+  - Empirical Distribution
+    - Monte Carlo
+
+- Inferential Statistics
+  - Classical 
+    - Point estimation
+    - Set estimation
+    - Hypothesis Testing
+    - Linear Regression
+    - ANOVA
+  - Bayesian 
+
+
+- Modeling
+  - Grpahical Modeling
+
+</details>
+<img src='https://drive.google.com/uc?id=1g3lQuy8kH3o0asDkeFBZVMiumP8pXzk7'/>
+<img src='https://drive.google.com/file/d/1g3lQuy8kH3o0asDkeFBZVMiumP8pXzk7/view?usp=sharing'/>
+
+<h1 align='center'> Measure Theorey</h1>
+
+[## Motivation](https://bookdown.org/edeftg/machine_learning_with_rust/measuretheory.html)
+
+- ML Perspective
+  - Expectation of conditional probability of error를 최소화하기 위해 확률을 사용
+		
+- Theroratical Need
+  - 본래 확률의 정의
+  - $ P(A) = \frac{n(A)} {n(\Omega)} $
+    - 주사위 예제에선 잘 통함 
+
+  - 정사각형 과녁안의 원에 화살을 맞출 확률
+    - 원의 경우의 수와 정사각형의 경우의 수를 구할 수 없음
+    - 집합이 무한해지면 정의한 확률에 부합하지 않음
+    - 확률의 엄밀한 정의를 위해서 집합의 크기를 정해야함
+
+
+What's Measure Theory
+Theory on the distribution of mass over a set
+
+<h1 align='center'> 1. Set Theory </h1>
+
+## 0. Basic sets
+
+Countable
+
+Two sets $A$ and $B$ have the same cardinality if there exsists $f :A \to B $ that is one to one and onto. $A \sim B$.
+
+A set A is countable if $\Bbb{N} \sim A $.
+
+An infinite set that is not countable is called an _uncountalbe set_.
+
+
+Open sets
+
+Every open set is either a finite or countable union of open intervals.
+Every opesn set can be written  in the form
+
+$$ \bigcup_{i=1}^n (a_i, b_i) \text{or} \bigcup_{i=1}^\infty (a_i, b_i) $$
+
+## Algebra of sets
+
+### Algebra
+  - 수학적 심볼과 심볼에 대한 수학적인 엄밀한 규칙
+	- Measure theory에선 집합이라는 수학적 객체로 표현되는데 이게 존재함으로써 관심을 가지는 집합에 어떤 element들에 대한 규칙을 부여할 수 있음(Space로써 정의되는 순간)
+  - 예를 들어 sigma-algebra라면 3가지 조건을 만족해야함
+
+### [An Algbera of sets](https://en.wikipedia.org/wiki/Algebra_of_sets)
+Defines the properties and laws of sets
+
+A collection of sets $\mathcal{F} \subset \mathcal{P}(\Omega) $ is called an _algebra_ if follwoing properties ;
+
+1. $\Omega \in \mathcal{F} $
+2. $ A\in \mathcal{F} \implies A^c \in \mathcal{F} $
+3. $ A,B \in \mathcal{F} \implies A\cup B \in \mathcal{F} $ (closure under pairwise unions)
+
+## 1.Sigma Alegbra
+
+[_Motivation_](https://betanalpha.github.io/assets/case_studies/probability_theory.html)
+
+Even if the space X is well-behaved, the corresponding power set can contain some less mathmatically savory elements.
+  
+There exists sets in the real numbers that cannot be explicitly constructed based on the assumption called Axiom of Choice.
+
+Thus, want to consider not the entire power set but rather a restriction of the power set to avoid any pathological sets that might be hiding
+
+Ensure that any non-constructible sets that may be lurking within the power set don't persist into sigma-algebra. Remove many of the pathological behaviours that arise in uncountable-large spaces
+
+To make it behave well, Apply the restriction to be closed under three natural set operation so that we don't have to worry about straying outside of our carefully chosen restriction and we can be in self-consistent manner.
+1. complement
+2. countably infinite(countable) number of union
+3. countably infinite(countable) nubmer of intersections
+
+
+[3 Motivators](https://en.wikipedia.org/wiki/%CE%A3-algebra)
+1. defining measures
+
+Sigma-algebra를 Measuring할 것이기 때문
+- 예를 들어 구간 (1,10) 사이의 density 값을 알고 싶다
+- 예를 들어 주사위 {1,3,5}의 mass 값을 알고 싶다
+- 이런 경우 임의의 sigma-algebra를 measure가 인풋으로 받아들여서 실수값을 내놓도록 할 것임
+
+2. manipulating limits of sets
+3. managing partial information characterized by sets
+
+
+
+
+_Definition_
+
+$\sigma$-algebra on a set X is a nonempty collection $\mathcal{A}$ of subsets of X that includes X itself satisfying 3 restricting closure properties.
+1. If $A\in \mathcal{A}$ then $A^c \in \mathcal{A}$
+2. If $(A_n)_{n=1}^{\infty} \subseteq \mathcal{A} $ then $\bigcup_{n=1}^{\infty} A_n \in \mathcal{A}$
+
+_Proposition_
+3. Let $X$ be a set and let $\mathcal{A}$ be a $\sigma$-algebra on $X$
+If $(A_n)_{n=1}^{\infty} \subset \mathcal{A}$ then $\cap_{n=1}^{\infty} A_n \in \mathcal{A}$
+
+- Proof) 
+
+- Since $(A_n)_{n=1}^{\infty} \subseteq \mathcal{A} $,  $\bigcup_{n=1}^{\infty} A_n \in \mathcal{A}$ for each $n \in \Bbb{N}$.
+
+- By property (2) +  $(A^c_n)_{n=1}^{\infty} \subseteq \mathcal{A} $:
+
+- $\bigcup_{n=1}^{\infty} A_n^c = \big( \bigcap_{n=1}^{\infty} A_n \big)^c \in \mathcal{A}$
+
+- By property (1), $\bigcap_{n=1}^{\infty} A_n \in \mathcal{A}$.
+
+_Example_
+1. trivial $\sigma$ algebra
+
+$$ \mathcal{X} = \{ \emptyset, X\} $$
+
+2. natural $\sigma$ algebra
+
+  many spaces are equipped with structure that define natural σ-algebra. the technical need to restrict the power set to a σ-algebra has little impact on the practical use of sets. Consequently, in practice we don’t have to spend any time worrying about explicitly constructing a σ-algebra
+
+_Relationship with Toplogy_
+
+the typical spaces we’ll consider all have natural topologies they consequently also have natural Borel σ-algebras that exclude pathological sets that can cause problems when trying to define objects like probabilities.
+
+## 2.Borel sigma alegebra
+
+
+Borel sets
+
+
+2.Borel space
+A pair of $(X, \sigma)$
+
+
+3.Vitali Set
+
+a set of real numbers that is not Lebesgue measurable.
+
+Vitali Thm(Existent of vitali set)
+
+
+## 4.Lebesgue Measuralbe Sets
+
+## 5.Measurable space
+
+
+## 6.Mesurable sets
+
+크기를 정하기 전에 집합이 측정가능한지를 먼저 따져봄
+일단은 측정가능한지는 모르지만 측정가능한 가상의 집합이 있다면 다음 사실은 성립
+
+$$ U \cup V \text{is measurable} $$
+$$ U \cap V \text{is measurable} $$
+$$ U^c  V^c \text{is measurable} $$
+
+## Meausre
+
+### Motivation
+
+To define precise a notion of size or volume of sets
+
+
+1.Measure
+
+a function that assings a non-negative real number to subsets of X
+	= size of a set
+cardinality of discrete sets, the length of an interval in R, volume of region in R^d
+
+Let $X$ be a set and $\Sigma$ a $\sigma$-algebra over $X$. A function $\mu$ from $\Sigma$ to the extended real number line is called a _measure_ 
+$$ \mu : \Sigma \to \Bbb{R}$$
+
+if it satsfying the following properties:
+1. Non-negativity : For all $E$ in $\Sigma$ : $\mu(E) \geq 0$
+2. Null empty set : $\mu(\phi) = 0$
+3. Countable Addivitiy( $\sigma$-addivitiy) : For all countable collection $\{ E_i\}_{i=1}^{\infty}$ of pairwise disjoint sets in $\Sigma$ : 
+$$ \mu \Big(\bigcup_{k=1}^{\infty} E_k \Big) = \sum_{k=1}^{\infty} \mu(E_k)$$
+
+
+2.Borel Measures on the Real Line
+
+3.Lebesgue Outer Measure
+
+4.Lebesgue Measure
+
+---
+[5.Radon Measure](https://math.stackexchange.com/questions/1858615/what-is-actually-the-standard-definition-for-radon-measure)
+
+Borel measure that is finite on compact sets. Because of local finintess condition + inner regularity condiion, Radon measures are only defined for Hausdorff space
+
+_Formal definition_
+
+A meausre $\mu$ satisfying two properties:
+1. $\mu$ is locally finite
+2. $\mu$ is inner regular
+
+
+---
+
+
+---
+
+6.Measure space
+
+Measuerable space + Measure
+$(\mathcal{S}, \mathcal{F}, \mu)$ is a _measure space_ if $(\mathcal{S}, \mathcal{F})$ is a measureable space and $\mu$ is a measure on $\mathcal{F}$.
+
+7.Borel space
+
+
+
+
+
+## Integration
+
+1.Measuralbe function
+
+_Definition_
+
+Let $ (\mathcal{S}, \mathcal{F}), (\mathcal{S'}, \mathcal{F'}) $ be measurable spaces and $f: S \to S'$ .
+If $\forall X \in \mathcal{F'}, f^{-1}(X) \in \mathcal{F} $ then $f$ is called _measurable function_.
+
+_Example_
+
+Indication fucntion of a subset A of a set X is a function
+$$ I_A(x) : X \to {0,1} $$
+
+Indicatior is measurable
+Let $A \in \mathcal{F}$ then $I_A$ is measurable function.
+
+
+2.Lebesgue Integral
+
+
+
+
+
+---
+<h1 align='center'> 1. Overview : Mathematical Structure </h1>
+
+## 1.Probability
+
+### Motivations
+
+We want plausible reasoning but classical logic is not enough. Probability gives generalization of Boolean logic(classical logical reasoning). It need to extend the discrete true and false values of truth to continuous plausibilities (Jaynes)
+			
+3 mathmaticla criteris that must apply to all plausibilties (mml-book)
+  - degrees of plausiblity are represented by real numbers
+  - these numbers must be based on rules of common sense
+  - resulting reasoning must be consistent
+
+- meansing of consistent
+  - consistency or non-contradiction : When the same result can be 
+reached through different means, the same plausibility value must 
+be found in all cases. 
+  - honesty : All available data must be taken into account. 
+  - reproducibility : If our state of knowledge about two problems are 
+the same, then we must assign the same degree of plausibility to 
+both of them. 
+
+
+패턴 인식 분야에서 핵심적인 컨셉은 불확실성에 대한 개념이다.
+- 불확실성은 측정에서 noise를 통해 그리고 데이터셋의 제한된 사이즈를 통해서 발생한다
+
+확률 이론은 불확실성을 측정하고 다루는 일관된 프레임워크를 제공
+- decision theory와 결합하면 모든 정보가 우리에게 이용가능하다 했을때 최적의 예측을 할 수 있게 한다.(심저어 정보가 불완전하고 모호할지라도)
+
+
+### Two major Interprestations of Probability in ML
+- Bayesian
+  - use probability to specify the degree of uncertainty
+  - subjective probability
+	- degree of belief or uncertainty that the user has about an event
+- Freqeuntist
+  - a fraction of times an event occurs
+	- Relative frequencies of events to the total number of events that occured
+the probability of an event is defined as the relative frequency of the event in the limit when one has infinite data
+Discrete and Continuous Prob(Random Variables)
+
+
+### Two type of Probability
+
+- Discrete Probability
+  - a Probabiltiy that a discrete random variable takes a particular value x
+
+- Continuous Probability
+  - a Probabiltiy that a continuous random variable is in iterval
+    - why interval?
+      - $T$ is not discrete, $|T|$ = infinite
+  - Continuous Probability spaces
+    - two additional technicalities
+      - event space needs to behave well under set complements, set intersectons and set unions
+      - size of set(measure) is tricky
+        - can't rely on counting
+    - Borel sigam-algebra
+      - sets that behave well under set operations + a topology
+
+
+##2. Probabilty Space
+
+Allows us to quantify the idea of a probability, but do not use directly this
+		
+Components : (Ω, A, P) Sample Space, Events, Probabiliy measure of an event
+1. Sample space Ω : 
+
+set of all possible outcomes of the experiment. two successive coin toss : $\{ hh, ht, th, tt \}$
+
+2. Event space(grand hsitory) $ A$ or $E$ : 
+	
+space of potential results of the expriment. collection of events(subset of sample space). For discrete probability distribution, event space is the power set of sample space.
+
+- why we need this when we already have sample space : 
+  1. for defining measure
+  2. for joint probability?
+  3. to define total probability P(Ω) = 1
+
+3. Probability measure P : 
+
+Each event in A, associate a number P(A) that measure the probability that event will occur
+				
+				
+        
+Why we need to know about probability space?
+
+- Probability space is main mathematical structure in this topic
+- Just like all real analysis result came from field axiom, Probability thms comes from probability space
+- Use mathematical structure to describe random outcomes of experiments
+  - Can't determine the outcome, but with regularity in average outcome we can perform automated reasoning
+- Modern Probability is based on a set of axioms proposed by komolgorov
+- We can model real-world phenomenon with Probability space (But not aht practical)
+
+
+--- 
+<h1 align='center'> 2. Random Variables and Random Vectors </h1>
+
+#1. Random Variables
+
+
+Quantifying uncertainty requires a RV.
+Confusing name 
+
+(because it's neither random thing nor variable like x,y in definition) 
+It is a function not variable like alegebra(x,y) or variable in CS.
+Map : outcomes of random experiments -> a set of properties that we are interested in
+
+
+_Definition_
+
+$$ X: \Omega \to T (\text{target space}) $$
+$$ \omega \in \Omega \quad X : \omega \to \Bbb{R} $$
+
+- Takes an outcome and returns a "particular quantitiy of interest" x value (in the target space)
+- two secuccessive coin toss
+  - if we interests in counting of head
+  - X(hh) = 2, X(ht) = 1, X(th)=1, X(tt) = 0 T = {0, 1,2}
+
+- 			if Ω and T is finite set, then mapping can be expressed by lookup table
+			If someone has different mapping X(different interests), then probability of an outcome might be different
+어떤 형태의 Probabilty Space에 관련없이 Relevant Probabilistic Information을 R(실수)에 매핑하는 효과
+
+_Notation_
+
+  1. The dependnce of $X$ on $\omega$ is omitted, write $X$ instead of $X(w)$.
+  2. $A \subseteq \Bbb{R}$, $P_X(A) = P(X \in A) = P(\{ \omega \in \Omega : X(\omega) \in A \})$
+
+
+
+  - $P_X(A)$ is to be interpreted as a probability measure on the set of real numbers, induced bt the random variables $X$. 
+  - Often statistian construct probabilstic model where random variable $X$ is specified by diretly $P_X$ without defining sample space $\Omega$.
+
+_Discrete or Continuous Random Variable_
+
+- Discrete random varaible
+  - Target space(range of random variable) is finite or countably infinite
+- Continuous random variable
+  - Target space is R or R^D
+
+- Relationship
+
+  - Independence
+  - Conditional Indepedence
+- Geometrical Interpretation
+- Independence
+- Inner Product
+- Transofmration
+    - Change of Variable
+    - Random Variables
+      - CDF defintion
+      - Probability Intergral Theorems
+    - Expectation (LOTUS)
+
+
+# 2. Comparing pairs of randm variables
+- Independence
+- Inner product between them
+
+<h2 align='center'> Conditional and Independence </h2>
+
+Conditional Probability
+- 둘의 인과 관계를 나타내는 것이 아니다
+  - 인과 관계는 없지만 Conditonal Probability 값은 0이상일 수 있음
+- 둘의 시간 관계를 나타내는 것도 아니다.
+- 그냥 사건 A가 발생해왔을 때에 B라는 사건이 발생하는 확률을 뜻한다.
+  - 인과 관계를 나타내는 것은 Intervention query로써 causal modeling에 해당한다.
+- 원래 intersection(A,B)는 causal 관계나 특별한 관계를 내포하지 않음
+  - 하지만 독립이면 A, B사건이 어떤 관련성도 없다는 것을 뜻함
+
+
+### Statistical Independence
+
+_Definition_
+
+Two random variables $X,Y$ are statisticaly indepedent if and only if 
+$$ p(x,y) = p(x)p(y) $$
+
+$$p(y|x) = p(y)$$
+$$p(x|y) = p(x)$$
+$$V_{X,Y} [x+y]  = V_X[x] + V_{Y} [y]$$
+$$Cov_{X,Y} [x,y] = 0$$
+
+
+### Conditional Independence
+
+$$ p(x,y|z) = p(x|z)p(y|z) \quad \text{for all} \quad z \in Z$$
+
+must hold for every state z in Z. given knowledge about z, the distribution of x and y factorizes
+
+
+<h2 align='center'> Inner Product of Random variables </h2>
+
+for zero mean 
+$<X,Y> = Cov[x,y] $
+
+#3. Transoformaton
+## 1. Change of Variable
+Change of continuous RV
+$$ X=g(Z) $$
+$$ P(A) = P(z_1 \leq Z \leq z_2) = \int_{z_1}^{z_2} P_Z(z) \, dz \\ $$
+$$ = P(x_1 \leq X \leq x_2) = \int_{g(z_1)}^{g(z_2)} P_X(x) \, dx $$
+
+아직 변환된 X에 대한 확률분포 $P_X(x)$를 모르는데 두 경우 사건 $A$가 일어날 확률이 동일하므로 $ X=g(Z)$ 관계에 의해 적당히 잘 변환된 $P_X(x)$를 찾을 수 있다.
+
+$z_1 \leq Z \leq z_2 $구간에서 $X=G(Z)$의 역함수 $Z=g^-1(X)$가 존재한다고 가정
+
+$$ \int_{z_1}^{z_2} P_Z(z) \, dz = \int_{x_1}^{x_2} P_Z (g^{-1}(x)) \frac{\ dg^{-1}(x)}{dx} \, dx $$
+
+확률변수 $Z, X$의 도메인이 모두 1차원이라면 위와 같으나 2차원 이상이 되어 적분의 경계가 영역이 되면 Jaocbian의 절댓값을 사용.
+
+
+
+## 2. Expectation
+
+  We don't need to know about pmf(pdf) of Y, unlike the standard formula $ E[Y] = \int_{-\infty}^{\infty} yf_Y(y) \,dy$
+  
+  - Discrete
+
+  Let X be a discrete and $ g : \Bbb{R} \rightarrow \Bbb{R}$ Define
+
+  $ Y = g(X) $, Then,
+
+  $ E[Y] = E[g(X)] = \sum_{x \in Rx} g(x)p_X(x)$ where $ Rx $ is the support of X and $p_X(x)$ is pmf.
+
+  - Continuous
+
+  Let X be a continuos and $ g : \Bbb{R} \rightarrow \Bbb{R}$ Define
+
+  $ Y = g(X) $, Then,
+
+  $ E[Y] = E[g(X)] = \int_{-\infty}^{\infty} g(x)f_X(x) \,dx$ where $ f_X(x)$ is the pdf.
+
+### [3. LOTUS](https://www.statlect.com/glossary/transformation-theorem)
+
+### 4. Transoformation of Random Vectors
+
+The infinitesimal area element in S1 is dx1dx2 and is related to the infinesimal area element in the S2 via the Jacobian as 
+$$ dx_1 dx_2 = dy_1dy_2 / |J(\frac{y_1, y_2} {x_1, x_2})| $$ 
+
+$$J(\frac{y_1, y_2} {x_1, x_2}) = 
+\begin{bmatrix} 
+    \frac{\partial g_1} {\partial x_1}  & \frac{\partial g_1} {\partial x_2}\\
+    \frac{\partial g_2} {\partial x_1}   & \frac{\partial g_2} {\partial x_2} 
+  \end{bmatrix}
+$$
+
+
+---
+<h1 align='center'> 3. Probabability measure and Distribution </h1>
+
+
+#1. Definition
+
+- Probability measure can take a set corresponding to an event(single event) and assign  probabilities to the measurable subsets of set.
+
+- Since eveny outcom can be expressed by $T$, an event can be expressed by a collection of T(a subset $S$ of $T$).
+
+$$ P_X(S) -> [0,1] $$
+
+$$ P_X(S) = P(X\in S) = P(X^{-1}(S)) = P( {\omega \in \Omega : X(\omega) \in S} )$$
+
+For example,
+
+$$ P(X=2) = P((H,H)) = P(H) \cdot P(H) $$
+$$ P(X=1) = P( (H,T) \cup (T,H) ) = P((H,T)) + P((T,H))$$
+$$ P(X=0) = P((L,L)) = P(L) \cdot P(L)$$
+
+
+- 같은 실험이라도 Random Varaible에 따라 P_X가 다를 수 있음
+  - 실험이 같으면 Probability measure는 고정
+  - 머신러닝에선 Probability measure를 역으로 추정해나가야함
+
+## Application
+			a building block
+				probabilistic modeling
+				graphical models
+model selection
+
+#2. Probabability measure and Distribution
+
+- Both are function assigning probabilities to **measurable subsets** of some set.
+- Measure the probability that a outcome or outcomes will occur
+- this function works as building block to bulid model
+
+1. Probability Distribution
+  - The domain set is often $\Bbb{R}$ or $\Bbb{R}^n$ or ${1,2,3,4,..}$ or some other familiar set.
+  - The actual value of that set is of interest.
+  - the temp on Deceber 15th in Chicago
+  - the income of a randomly chosen member of the population
+
+2. Probability Measure
+ - Often Nobody cares about what the set $\Omega$ is, to whose subsets probabilities assigned, or the nautre of the members, or which member is chosen on any particular occasion. 
+ - But one may care about the values of some $X$ on the domain $\Omega$
+
+3. Probability densities
+  - Probability mearues인데 arbitarty sets위에 정의됨
+
+#3. PMF and Probabability Density
+
+- PMF $f$
+  - assigns a probability to each subset containing just one point.
+  - $ \sum_{s \in S} f(s) = 1$
+
+- PDF $f$ on a set $S$
+  - a function specifies probabilities to measurable subset $A$ of $S$ as follows:
+    - $ Pr(A) = \int_{A} f d\mu $
+    - $\mu$ is a measure
+      - a function that assign non-negative value to measuable subset of $A$ satistying additivity
+      - $ \mu(A_1 \cup A_2 \cup A_3 ,...) = \mu(A_1) + \mu(A_2) + ... $ for two $A_i, A_j$ are mutually exclusive. 
+
+    - $\mu$ need not be probability measure.
+      - $\mu(S) = \infty \neq 1 $ 
+      - function f is PDF on $\Bbb{R}$ and the underlyign meausure is the one for which the measure of every interval $ (a,b)$ is $b-a$
+
+      - 
+    \begin{equation*}
+      f(x) = \begin{cases}
+        e^{-x}, & \text{for } x>0 \\
+        0, &  \text{for } x<0 \\ 
+      \end{cases}
+    \end{equation*}
+      
+
+- reference measure * density = probability measure
+
+
+\begin{equation*}
+    f(n) = \begin{cases}
+               0               & n = 0\\
+               1               & n = 1\\
+               f(n-1) + f(n-2) & \text{otherwise}
+           \end{cases}
+\end{equation*}
+
+# 7.Geometry
+
+- Divergence
+  - Bregmean divergence
+    - f-divergence
+      - Jessen Shannon divergence
+  - IPM(Witness function)
+    - Wasserstein divergence
+      - Kantrovich-Rubinstein duality
+
+
+
+## [1. Divergences](https://statweb.stanford.edu/~souravc/Lecture2.pdf)
+
+Typical Distances between two probabilty measures definition:
+
+  $d(\mu, \nu) = sup\{ | \int f d\mu - f d\nu | : f \in D\} $
+  where $D$ is some class of functions.
+
+
+### Witness function(IPM, Integral Probability Metrics)
+
+_Definiton_
+
+IPM is the difference between the estimators of these two measures. It defines a critic function $f$, which belongs to a specif funcion class $\mathcal{F}$. It is defined as a maximal measure between two arbitrary distributions under the frame of $f$. 
+
+<img src='https://drive.google.com/file/d/1DakyMOt9I6IfzR_DsIO9keA3JlLGGil0/view?usp=sharing' />
+<img src='https://drive.google.com/uc?id=1DakyMOt9I6IfzR_DsIO9keA3JlLGGil0' />
+
+In a compace space $\mathcal{X} \subset R^d $, let define probability measure $\mathcal{P}(\mathcal{X}) $ and $p_{data}, p_{g} \in \mathcal{P}(\mathcal{X}) $
+
+
+$$ d_{\mathcal{F}} (p_{data}, p_g) = \sup_{f \in \mathcal{F}} \Bbb{E}_{ x\sim p_{data}} [f(x)] -  \Bbb{E}_{x\sim p_{g}} [f(x)]$$
+
+_Alternative Representation_
+
+Function class를 통해서 IPM을 reformulte할 수 있음. v의 범위가 IPM의 semantic meaning을 결정함. 
+
+$$ \mathcal{F}_{v,w} = \{ f(x) = <v, \Phi_w(x)> : v \in R^m, \Phi_w(x) : \mathcal{X} \to R^m \} $$
+
+$$ d_{\mathcal{F}} (p_{data}, p_g) = \sup_{f \in \mathcal{F}} \Bbb{E}_{ x\sim p_{data}} [f(x)] -  \Bbb{E}_{x\sim p_{g}} [f(x)] \\ $$
+$$ = \max_{w \in \Omega, v} <v, \Bbb{E}_{x \sim p_{data} } \Phi_w(x) -  \Bbb{E}_{x \sim p_g} \Phi_w(x)>$$
+$$ = \max_{w \in \Omega}\max_{v} v, \Bbb{E}_{x \sim p_{data} } \Phi_w(x) -  \Bbb{E}_{x \sim p_g} \Phi_w(x)>$$
+
+### Variants of IPM
+
+1. Wasserstein metric
+
+Joint distribution 중 d(x,y)의 기댓값을 가장 작게 추정한 값. 두 확률분포의 연관성을 측정하여 거리의 기대값이 가장 작을 떄의 distance
+
+$$ W(P, Q) = \inf_{\gamma \in \prod(P,Q)} \int d(x,y) \, \gamma(dxdy) \\ $$
+$$ = inf_{\gamma \in \prod(P,Q) } \Bbb{E}_{\gamma} [d(X,Y)]$$
+
+
+
+
+2. Kolmogorov-Smirnov Distance
+3. MMD
+4. Fisher Metric
+
+## Bregmean divergence
+
+### [Total Variance Distance](https://ocw.mit.edu/courses/mathematics/18-650-statistics-for-applications-fall-2016/lecture-slides/MIT18_650F16_Maximum_LE.pdf)
+
+보통 차이가 양수가 되도록해서 측정하는 Distance
+
+_Definition_
+
+$$TV(P_{\theta}, P_{\phi}) = \max_{A \subset E} |P_{\theta}(A) - P_{\phi}(A)| $$
+
+More formal one
+
+$ \mathcal{B}$ denote the class of Borel Stes. and Class of function $ \mathcal{D} = \{1_A : A \in \mathcal{B} \} $
+
+$$ TV(\mu, \nu) = \sup_{A \in \mathcal{B}} | \mu(A) - \nu(A)| $$
+
+Note that this ranges in [0;1]. Clearly, the total variation distance is not restricted to the probability measures on the real line, and can be de ned on arbitrary spaces. 
+
+
+_Example_
+
+Assume that $E$ is discrete (i.e., finite or countable). Therefore X has a PMF.
+
+$ P_\theta(X=x) = p_\theta(x) $ for all $x \in E$.
+
+The total variance distance between $P_\theta$ and $P_\theta'$ is a simple function of the PMF's $p_\theta$ and $p_{\theta`}$ : 
+$$ TV(P_\theta ,P_\theta') =  \frac{1}{2} \sum_{x\in E} |p_\theta(x) - p_{\theta'} (x)| $$
+
+Assume that $E$ is continuous. $X$ has a density $P_{\theta}(X \in A) = \int_A f_\theta (x) \,dx $ for all $ A \subset E$.
+
+$$ TV(P_\theta ,P_\theta') =  \frac{1}{2} \int_{x\in E} |p_\theta(x) - p_{\theta'} (x)| \, dx $$
+
+
+_Properties_
+1. Symmetric
+$$ TV(P_\theta ,P_\theta') = TV(P_\theta', P_\theta) $$
+2. Positive 
+$$ TV(P_\theta ,P_\theta') \geq 0$$
+3. definite
+$$ TV(P_\theta ,P_\theta') = 0 \implies P_\theta  = P_\theta' $$
+4. Triangle Inequailty
+$$ TV(P_\theta ,P_\theta') \leq TV(P_\theta ,P_\theta'') + TV(P_\theta'' ,P_\theta') $$
+
+_Application_
+
+Super Resolution에선 주변부 픽셀의 값과의 차이를 계산
+
+An estimation strategy: Build  an  estimator $\hat{TV(P_{\theta}, P_{\phi})}$ for  all $\theta \in \Theta $. Then  find $\hat{\theta}$ that minimizes the function $\theta \to  \hat{TV(P_\theta, P_\theta') } $.  
+  - problem: Unclear  how  to  build $ \hat{TV(P_\theta, P_\theta') }$.
+
+### KLD
+
+---
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h1 align='center'> 4. Probability Theorems <h1>
+
+## Rules
+
+1.Sum Rule
+
+2.Product Rule
+
+
+3.Bayes Theorem
+  - Draw some conclusion(Inference) of unobserved(latent) random variables given that we have observed other random vraiables.
+  $$ p(x|y) = \frac {p(y|x)p(x)} {p(y)}$$
+  $ p(y) = $ evidence
+  $$ p(y) = \int p(y|x)p(x) \, dx = \Bbb{E}_X[p(y|x)]$$
+  - Assumption
+    - prior
+      - subjective prior knowledge about unobserved random variable(x)
+        - non-zero pdf라고 적절한 가정을 둠
+      - choose any pror that makes sense to us
+    
+    - likelihood
+      - relatioship between x and y describes how x and y are related
+      
+    - posterior
+      - what we know about x after having observed y
+      - It is possible to focus on some statistic of the posterio(maximum of the posterior)
+      - can be used within a decision making system
+
+    - evidence/marginal likelihood
+      - Normalization역할
+      - Bayesian model selction에서 중요한 역할
+
+## Inequality
+
+1.Markov Inequality
+
+It provides probabilistic upper bound that the realization of a random variable exceeds a given threshold.
+
+$X$ is a random variable s.t $X \geq 0$ and $\Bbb{E}[X] < \infty$,  
+then for any $\delta > 0$ following holds:  
+$ P(X\geq \delta) \leq \frac{\Bbb{E}[X]}{\delta} $
+
+
+[Proof1](https://statlect.com/fundamentals-of-probability/Markov-inequality)
+
+[Proof1](http://www.maths.qmul.ac.uk/~ig/MTH5118/Notes12-09.pdf)
+
+Define $\eta \case $
+
+
+1.Chebyshev's Inenquality
+
+$ \Bbb{E}[X]=\mu < \infty, Var(X)=\sigma^2 < \infty $, then for any $\epsilon >0 $  
+$ Prob(|X - \Bbb{E}[X] | \geq \epsilon) \leq \frac{Var(X)} {\epsilon^2} $
+
+
+
+
+
+
+---
+<h1 align='center'> Assymptotic Theory </h1>
+
+How sequences of random variables and random vectors are characterized, how their convergence is defined, what conditions guarantee their convergence
+
+# 1.Stochastic Sequences
+- Why sequences of RVs are important:
+  - Factorizaing complex random variables $X$ into simpler one $X_n$
+    - approximating random variables are arranged into ${X_n}$
+    - [Lebesgue Intergral of Expexted value](https://statlect.com/fundamentals-of-probability/expected-value-and-Lebesgue-integral)
+
+  - In stat theory, $X_n$ is often an estiamte of an unknown quantity whose value and whoe properties depend on the sample size $n$.
+    - can analyze the properties of ${X_n}$ assymptotically ($n \rightarrow \infty$)
+    - In this case ${X_n}$ is a sequence of estimates and analyze the properties of a limit of ${X_n}$.
+    - hope that a large sample(observations) and an infinite sample(the limit of $X_n$) have a similar behaviour.
+
+  - In many applications, random variables are observed through time.
+    - In this case ${X_n}$ is sequence of observations with time-index.
+
+
+
+- Idependent seqeunces
+
+  - ${X_n}$ is an indepedent sequence of random variables if every finite subset of ${X_n}$ is a set of [mutually independent random variables](https://statlect.com/fundamentals-of-probability/independent-random-variables#mutual).
+
+- Identiacally distributed sequences
+  - Let ${X_n}$ be a sequence of random variables. Denote $F_n(x)$, the distribution of a generic element of the sequence.
+  - ${X_n}$ is a sequence of identically distribtued random variables if
+  - $ \forall x \in \Bbb{R}, \forall i,j \in \Bbb{N} , F_i(x) = F_j(x)$
+
+- IID sequences
+  - ${X_n}$ is sequence of IID random varaiables if ${X_n}$ is both a sequence of independnet random variables and a sequence of identically distributed random variables.
+
+
+- (Strictly) Stationay sequences
+  - first group of $q$ succeisvie terms of the sequnce $ X_{n+1} ,.. ,X_{n+q}$
+    - the joint disribution of frist group, $F_{n+1, ..., n+q}(x_1, ..., x_q)$
+  - second group of $q$ succeisvie terms of the sequnce $ X_{n+k+1} ,.. ,X_{n+k+q}$
+     - the joint disribution of second group, $F_{n+k+1, ..., n+k+q}(x_1, ..., x_q)$
+
+  - The sequence ${X_n}$ is (Strictly) stationary iff $F_{n+1, ..., n+q}(x_1, ..., x_q) = F_{n+k+1, ..., n+k+q}(x_1, ..., x_q)$ for any $n, k, q \in \Bbb{N} $ and for any vector $(x_1, ..., x_q) \in \Bbb{R^q}$.
+
+  - a sequence is stationay if f two random vector $[X_{n+1},.. X_{n+q}]$ and $[X_{n+k}, ..., X_{n+k+q}]$ have the same distribution.
+
+  - stationarity is weaker than IID.
+    - IID $\to$ stationary
+    - stationary $\not\to$ IID
+
+
+- Weakly Stationary(Covariance statioanry) sequences
+  1. $\exists \mu \in \Bbb{R} : E[X_n] = \mu, \forall n >0$   
+  2. $\forall j \geq 0, \exists \gamma_{j} \in \Bbb{R} : Cov[X_n, X_{n-j}] = \gamma_j,  \forall n \gt j$
+  
+  - Property(1) means all the RVs have the same mean.
+  - Property(2) means that
+    - cov between $X_n$ and the term located before $j$ , $X_{n-j}$ is always the same, irrepective of how $X_n$ has been chosen. 
+    - all the random varaibles have the same variance 
+      - $\exists \gamma_0 \in \Bbb{R} : Cov[X_n, X_n] = Var[X_n] = \gamma_0, \exists n \in \Bbb{N}$
+
+  - Strictly Stationary imlies the weak stationary only if $E[X_n]$ and all the $Cov[X_n, X_{n-j}]$ exsita nd finite.
+  - weak stationary(imposes restriction on the first and second moments) not imply strict starionary(imposes restriction on the whole distribution).
+
+
+  
+#2. Storchasti Covergence
+
+- LLN
+
+A way to explain how the average of large sample of iid rv will be close(converge) to their mean.
+
+If the distribution of the i.i.d sample $X_1, ..., X_n $is such that $X_1$ has finite expectation, i.e $|EX_1| < \infty $, then the sample average
+$$ \bar{X_n} = \frac{X_1 + ... X_n} {n} \to E[X_1]$$
+coverges to its expectation in probability, which means that for any arbitrarily small $\epsilon >0 $,
+$$ P(| \bar{X_n} - E[X_1] | > \epsilon ) \to 0 \quad \text{as} \quad n \to \infty$$
+
+[Proof](http://www.maths.qmul.ac.uk/~ig/MTH5118/Notes12-09.pdf)
+
+Let $\bar{X} = \frac{1} {n} \sum_{1}^{n} X_i $. 
+
+$ \Bbb{E}[\bar{X}] = \Bbb{E} [\frac{1} {n} \sum_{1}^{n} X_i] = \frac{1} {n} \Bbb{E} [\sum_{1}^{n} X_i] = \frac{1}{n} (n\mu)  = \mu$
+
+By Chebyshev's Inequailty, 
+$$ Pr(|\bar{X_n}- \mu | ) \leq \frac{Var(\bar{X_n})}{\epsilon^2} \\ $$
+$$ = \frac{Var( \frac{1} {n} \sum_{1}^{n} X_i )}{\epsilon^2} \\ $$
+$$ = \frac{ (\frac{1}{n})^2 Var( \sum_{1}^{n} X_i )}{\epsilon^2} \\ $$
+$$ = \frac{ (\frac{1}{n})^2 n \sigma^2}{\epsilon^2} \\ $$
+$$ = \frac{ \sigma^2}{n\epsilon^2} \to 0 \quad \text{As} \quad n \to \infty $$
+
+
+- CLT
+
+A way to approximate the probability of the sample average. CLT를 따르면 샘플의 합도 RV이고 개수가 늘어날수록 가우시안에 가까워짐.
+
+<img src='https://drive.google.com/uc?id=1_FUwiWe-5dz-e2-9i54guo_LbfJAZwPY' />
+
+Statement of Theorem
+
+If the distibution of the i.i.d smaple $X_1, ..., X_n$ is such that $X_1$ has finite expectation and variance, i.e. $|E[X]| <\infty Var(X) < \infty $, then
+$$ \sqrt{n} (\bar{X_n} - E[X_1]) \stackrel {d} {\to}  N(0, \sigma^2) 
+\quad \text{as} \quad
+n \to \infty $$
+
+which means that for any interval $[a,b]$,  
+$$ P( \sqrt{n} ( \bar{X_n} - E[X_1] ) \in [a,b] ) \to \int_{a}^{b} \frac{1}{\sqrt{2\pi}\sigma} \exp^{- \frac {x^2} {2\sigma^2}} \, dx$$
+
+
+Here $ \stackrel { d } {\to} N(0, \sigma^2) $ indicates [convergence in distribution](https://en.wikipedia.org/wiki/Convergence_of_random_variables#Convergence_in_distribution) to a centered (i.e, zero mean) normal with standard deviation $ \sigma $.
+
+Proof
+- MGF or [characterisic function](http://noahgolmant.com/writings/derivationsunivariatemultivariate.pdf)(https://angeloyeo.github.io/2020/01/10/CLT_proof.html)
+
+
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.stats import gaussian_kde, poisson, binom, norm, chi2
+
+fig, axes = plt.subplots(2, 2, figsize=(10, 6))
+plt.subplots_adjust(hspace=0.4)
+axes = axes.flatten()
+ns = [1, 2, 4, 8]
+dom = list(range(9))
+
+for ax, n in zip(axes, ns):
+    b = binom(n, 0.5)
+    ax.bar(dom, b.pmf(dom), alpha=0.6, align='center')
+    ax.set(xlim=(-0.5, 8.5), ylim=(0, 0.55),
+           xticks=list(range(9)), yticks=(0, 0.2, 0.4),
+           title=f'$n = {n}$')
+
+plt.show()
+```
+
+--- 
+#3. Empirical Distribution
+
+EDF(Empirical distribution function) can be used to describe a sample of obersevation of a given variable.
+
+### _Definiton_
+
+Let $\xi_n = [x_1, ..., x_n]$ be a sample of size $n$, where
+The EDF of the sample $\xi_n$ is the function $F_n : \Bbb{R} \to [0,1]$ defined as
+
+$$ F_n(x; \xi_n) = \frac{1}{n} \sum_{i=1}^{n} 1_{\{x_i \leq x\}} $$
+where $ 1_{\{x_i \leq x\}}$ is indicator function that is equal to 1 if $x_i \leq x$ and 0 otherwise.
+
+In other words, the value of the EDF at a given point $x$ is obtained by:
+1. counting the number of observartions that are less than or equal to $x$;
+2. dividing the number obtained by the total number of observationms, so as to obtain the propotional of observation that is less than or equal to $x$.
+
+
+### _Example_
+
+observer a sample made of four observations:
+$\xi_4 = [x_1=3, x_2=2,  x_3=5,  x_4=2] $
+$$ F_4(4) = \frac{1}{4} \sum 1_{\{x_i \leq 4\}} \\ $$
+$$ = \frac{1}{4} (1_{\{x_1 \leq 4\}} + 1_{\{x_2 \leq 4\}} + 1_{\{x_3 \leq 4\}} + 1_{\{x_4 \leq 4\}} ) \\ $$
+$$ = \frac{1}{4} (1+ 1+ 0 + 1) = 3/4$$
+
+
+### _Thm_
+
+The EDF is the distribution function of a discrete variable  
+Let $x_{1}, ..., x_n$ sample observations ordered from the smallest to the largest. Then EDF can be written as
+$$ 
+\begin{equation*}
+    F_n(x) = \begin{cases}
+               0               & x < x_1\\
+               1/n     & x_1 \leq x< x_2\\
+               2/n   & x_2 \leq x < x_3 \\
+               .                        \\
+               .                        \\
+               .                        \\
+               n-1/n  & x_{n-1} \leq x < x_{n} \\
+               1       & x \geq x_n
+           \end{cases}
+\end{equation*}
+$$
+This function flat everwhere except at sample points. Define a discrete ranodm variable $Y_n$ that can take any one of the values $x_1, ..., x_n $ with probabiliity $\frac{1}{n}$. Then the pmf hold following:
+
+$$ 
+\begin{equation*}
+    P_{Y_n}(y) = \begin{cases}
+               1/n   & y=x_1\\
+               1/n   & y=x_2\\
+               .                        \\
+               .                        \\
+               .                        \\
+               1/n  & y=x_n \\
+               0       & \text{otherwise}
+           \end{cases}
+\end{equation*}
+$$
+
+
+### The Plug-in principle
+
+- Used to apporimately compute or estimate a feature of probability disribution(the expected value, the variance, a quantile) that cannot be computed exactly.
+Used in Monte Carlo simulation and bootstrapping.
+
+
+- a feature of a given distribution can be approximated by the same feature of the emprical distribution of a sample of observations draw from the given distribution
+
+- The feature of the emprical distribution is callled _a plug-in estimate of the feature of the given distribution_
+
+- a quantile of a given distribution can be approximated by the analogous quantile of the emprical distribution of a smaple of draws from the given distribution
+	
+
+- Aspytotic Properties
+  - Continuos Mapping Theorem
+
+- [Bootstrap](https://towardsdatascience.com/an-introduction-to-the-bootstrap-method-58bcb51b4d60)
+  - make inference about a estimate for a population parameter theta(such as population mean) on sample data
+
+#4. Stochastic Process
+
+- Stationary Processes
+  - SSS(Strict-sense stationary)
+	  - density function is constant with time
+			
+		- Jointly strict-sense stationary
+  - WSS(wide-sense stationary)
+    - autocorrelation
+		- autocovariance
+		- jointly WSS
+  - Ergodic Processes
+
+
+
+
+
+## Markov Chain
+
+- Markov Property: Given one term in the chain(the present), the subsequent terms(the future) are conditionally independent of the previous terms(the past)
+
+_Definition_
+
+${X_n}$ is said to be a Markov Chain if and only if any given term of the sequence X_n is imdependent of all terms preceding $X_{n-1}$ conditional on $X_{n-1}$.
+
+$$ F(x_n | x_{n-1}, ... x_1) = F(x_n | x_{n-1}) $$
+where $F$ denotes a conditional distribution function.
+
+### State space
+
+The state space $S$ of a Markov chain ${X_n}$ is the set of all possible realizations of the terms of the chain. In other words, for any given term $X_n$, the support of $X_n$ is included in $S$.
+
+### Markov chains with a finite state space
+
+$$ S = {s_1, ..., s_J} $$
+the terms of the chain can take one of $J$ values $ s_1, ..., s_J$.
+
+_Time-homogeneity_
+
+Specify an initial distribution for the first value of the chain, that is, a $1 \times J$ vector of initial probabilities $pi_{1}$ and impose
+$$ P(X_1 = s_1) = \pi_{11} ,... , P(X1=s_J) = \pi_{1J} $$
+
+Then, we can choose a $J\times J$ transition probability matrix $P$ (a matrix such that each of its rows is a vector of probabilities) and impose
+$$ P(X_n=s_j | X_{n-1}=s_i) = P_{ij} $$
+
+The assumption that $P$ is equal for all n is called time-homogeneity (think of the index n as a measure of time).
+
+$$ \pi_n = \pi_1 P^n $$
+$$\pi_2 = \pi_1 P $$
+$$\pi_3 = \pi_2 P = (\pi_1 P)P = \pi_1 P^2 $$
+
+_Stationary distribution_
+$$ \pi_n = \pi_{n-1} = \pi \tag{1}$$
+If there is an initial distribution $pi $ such that the distribution of all the terms of the chain is equal to the initial distribution, then $\pi $ is called a stationary distribution (or invariant distribution) of the chain.
+$$ \pi_n = \pi_{n-1} P \tag{2} $$
+$$ \text{(1), (2)} \to \pi = \pi P$$
+
+---
+<h1 align='center'> Statisticla Inference(Inferential Statistics) </h1>
+
+- Classical Methods
+  - Point Estimation
+    - Estimating equations (MLE, Methdos of Moment)
+    - Unbaised estimator (Sample variance)
+	- Interval Estimation(Confidence Interval)
+	- Hypothesis Testing
+	- Linear Regression
+  - Partition of varaiance
+	  - ANOVA
+    - Degree of freedom
+- Bayesian Inference
+
+Estimation
+
+DL참조
+
+# Hypothesis Test
+
+	• p-value
+	• t-test
+
+## 가설 검정
+
+_가설이란?_ : 진위(T/F)의 판정이 요구되는 주의, 주장
+
+_가설검정(Testing Hypotesis)_ : 검토해서 정한다. Hypo : 부족한 These : 추론 es : 복수형
+
+## 귀무가설 vs 대립가설
+인간은 Nature로 부터 제공받는 정보(보통 Random Variable)을 근거로 귀무가설을 채택하거나 기각한다
+
+$H_o$ : 귀무가설 (Null hypothesis) , 천동설
+$H_1$ : 대립가설 (Alternative ) , 지동설
+
+천동설이 아니면 지동설일 수 밖에 없다.
+
+## Errors 
+
+<table>
+<tbody>
+  <tr>
+    <td> 인간\Natrue </td>
+    <td> H_o is true </td>
+    <td> H_o is false </td>
+  </tr>
+  <tr>
+    <td> Accept H_o </td>
+    <td> 0 </td>
+    <td> Type 2 error </td>
+  </tr>
+  <tr>
+    <td> Reject H_o </td>
+    <td> Type1 error </td>
+    <td> 0 </td>
+  </tr>
+</tbdoy>
+</table>
+
+- Type 1 Error(진보의 에러, 더 심각한 에러)
+  - H_0=True but Reject H_0
+  - 옛날 약을 써야하는데 신약을 써서 손해
+  - 무죄를 유죄로 판단했을 때
+- Type 2 Error(보수의 에러, 덜 심각한 에러)
+  - 새로운 약을 써야하는데 옛날 약을 써서 손해
+- 판사가 Type 1 Error를 절대로 하지 않으려면 모든 이를 무죄로 처리하면 됨
+  - 무죄인 사람을 유죄로 판명하는건 매우 심각한 문제
+  - 따라서 귀무가설은 Reject하지 않는게 원칙
+    - 즉 H_0을 기각할만한 뚜렷한 반증이 없다면 H_0을 기각하지 않는다
+    - 따라서 새로운 주장은 대립가설로 놓는다
+        - Reject하는게 당연하다고 보는 것
+        - 그럼에도 알아보았더니 귀무가설이 Reject된다면 나의 주장이 받아들여짐
+
+## Significane level
+
+---
+<h1 align='center'> Graphical Modeling </h1>
+
+
+A graphical model is a graph based representation that makes both factorization and conditional independence relations easy to establish. 
+
+
+
+
+# Modeling 
+
+## Independence
+
+$$ P(X_1, X_2) = P(X_1)P(X_2)$$
+
+## Conditional Independence
+
+x1와 x3와 고정된 x2에 대해 독립일때  변수 x2가 주어졌을 떄 변수 x1는 x3와 조건부 독립이다.
+
+$$ P(X_1 | X_2, X_3) = P(X_1 | X_2) $$
+$$ P(X_3 | X_1, X_2) = P(X_3 | X_2) $$
+
+- Markov Property
+
+Probability of an Object to be in certain state only depends on the previous state.
+
+[Markov Blanket in Bayesian Network](https://www.quora.com/Could-you-please-define-the-concept-of-a-Markov-blanket-to-someone-who-has-no-background-in-statistics)
+
+<p align='center'>
+<img src='https://drive.google.com/uc?id=1QzreaWKos8P1e76bJz7RT5HmgVNQq9If' />
+<img src='https://drive.google.com/file/d/1QzreaWKos8P1e76bJz7RT5HmgVNQq9If/view?usp=sharing' />
+</p>
+
+- The set of all paraents, children and children's other parents nodes of a certain node A
+- Markov Blanket is all you need to predict the behaviour of that node
+  - It seperates the node from all the variables that do not depend on him or he doesn't depend from
+
+[Inference in Models with many unkwons](https://www.slideshare.net/zukun/10-cv-milgraphicalmodels)
+
+$$ P(w_1, ..., w_N | x_1, ..., x_N) $$
+
+Calculating full Posterior distribution is intractable to compuute.
+
+1. MAP estimation
+
+$$ \hat{w_1,..., w_N} = \operatorname*{argmax}_{w_1,..., w_N} P(w_1, ..., w_N | x_1, ..., x_N) \\ $$
+$$ = \operatorname*{argmax}_{w_1,..., w_N} P(x_1, ..., x_N | w_1, ..., w_N) P(w_1, ..., w_N) $$
+
+must search through very large number of states to find the best one.
+
+2. Find a marginal posterior distributions
+
+$$ P(w_n | x_1,.., x_N) = \int \int P(w_{1,..N} | x_{1,..,N} ) \, dw_{1,..,n-} \, dw_{n+1,.., N} $$
+
+각 변수 w_n에 대한 하나의 분포를 계산한다
+이렇게 대놓고 marginalizing을 하고 전체 분포를 계산할 수가 없다
+
+3. Maximum marginals
+
+$$ \hat{w_n} = \operatorname*{argmax}_{w_n} P(w_n | x_{1,..,N}) $$
+
+각 변수 w_n에 대한 marginal posterior distribution의 maximum을 구한다.
+확률이 0일 수 있다 : the states can be individually probably but never co-occur?
+
+4. Sampling posterior
+
+posterior $ P(w_{1,..N} | X_{1…N} ) $으로 부터 샘플을 뽑는다
+
+- 샘플들을 representation of distribution으로 사용한다.
+- 가장 높은 확률을 내는 샘플을 선택한다
+- 샘플들의 marginal statistics를 보고 emprical max-marginals를 계산한다.
+
+
+Drawing samples - directed
+
+$$ P(x_{1,..,N}) = \prod_{n=1}^{I} P(x_n | x_{pa[n]}) $$
+
+directed graph인 경우 ancestral sampling을 사용한다.
+
+<img src='https://drive.google.com/file/d/1IQxmTIyBXj30ub4LJT3rJXHQD25mA1vJ/view?usp=sharing'/>
+<img src='https://drive.google.com/uc?id=1IQxmTIyBXj30ub4LJT3rJXHQD25mA1vJ'/>
+
+- 한번에 한 변수를 샘플링한다. 
+- 항상 변수를 샘플링하기전에 부모를 샘플한다
+- 이전에 샘플한 값들에 대해 조건을 건다
+
+

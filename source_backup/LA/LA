@@ -1,0 +1,84 @@
+{
+  "formatVersion": 3,
+  "id": "root",
+  "ideas": {
+    "1": {
+      "title": "LA",
+      "id": 1,
+      "attr": {
+        "position": [
+          -14,
+          -15,
+          1
+        ]
+      },
+      "ideas": {
+        "1": {
+          "title": "Analysis",
+          "id": "2.0b92.6cf87d004-1bea.f4d8ff35f",
+          "ideas": {
+            "1": {
+              "title": "Similarity",
+              "id": "3.0b92.6cf87d004-1bea.f4d8ff35f",
+              "attr": {
+                "position": [
+                  170,
+                  -37.999993205070496,
+                  1
+                ]
+              }
+            },
+            "2": {
+              "title": "Eigenism",
+              "id": "6.0b92.6cf87d004-1bea.f4d8ff35f"
+            }
+          }
+        },
+        "11": {
+          "title": "Decomposition",
+          "id": "4.0b92.6cf87d004-1bea.f4d8ff35f",
+          "ideas": {
+            "1": {
+              "title": "Digonalization",
+              "id": "5.0b92.6cf87d004-1bea.f4d8ff35f"
+            }
+          },
+          "attr": {
+            "position": [
+              55.00003433227539,
+              87.00003433227539,
+              1
+            ]
+          }
+        }
+      }
+    }
+  },
+  "title": "",
+  "links": [
+    {
+      "ideaIdFrom": "3.0b92.6cf87d004-1bea.f4d8ff35f",
+      "ideaIdTo": "5.0b92.6cf87d004-1bea.f4d8ff35f",
+      "attr": {
+        "style": {
+          "color": "#707070",
+          "lineStyle": "solid",
+          "arrow": "from",
+          "label": "is a"
+        }
+      }
+    },
+    {
+      "ideaIdFrom": "5.0b92.6cf87d004-1bea.f4d8ff35f",
+      "ideaIdTo": "6.0b92.6cf87d004-1bea.f4d8ff35f",
+      "attr": {
+        "style": {
+          "color": "#707070",
+          "lineStyle": "solid",
+          "arrow": "from",
+          "label": "existence"
+        }
+      }
+    }
+  ]
+}

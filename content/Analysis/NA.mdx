@@ -1,0 +1,177 @@
+---
+title: "NA"
+category: "Analysis"
+date: "2026-01-01"
+---
+
+https://www.southampton.ac.uk/~fangohr/teaching/python/book/html/16-scipy.html
+
+---
+---
+---
+<h1 align='center'> Numerical LA </h1>
+
+- Calculus
+- Error Analysis
+  - Algorithm and convergence
+  - Numerical Rounding Errors
+- Interpolation
+- Solutions of Equation
+  - Root-finding
+  - Fixed point iteration (Fixed point Analysis)
+    - Transform root-finding into Fixed Point
+
+- Differentiation
+- ODE
+
+- Iterative Solving SLE
+  - Jacobi Method
+  - Gauss-Siedel Method
+  - SOR(Successive Over-Relaxation)
+    - faster convergence
+    - over--relaxation methods
+  - Iterative Refinement
+  - Conjugate Gradient Method
+    - orignally developed as a direct method designed to solve n*n positive definite linear system
+      - computationally expensive than Gaussian elimination
+    - useful when employed as an iterative approximation method for solving large sparse systems with nonzero entries occuring in predictable patterns
+
+- Matrix and Iterative Method
+- Iterative eigenvalue, vector
+- SVD
+- Error Analysis
+  - Condition Numbers
+
+- Reducing Methods
+  - Householder's method
+    - to find a symmectric triangular matrix that is simlilar to a given symmetric matrix
+    
+- Approximating Eigenvalues
+  - The Power method
+    - iterative technique used to determine the dominant eigenvalue of a matrix
+    - generally not suitable for calculating all the eigenvalues of a matrix because of the growth of the round-off error
+  - QR Algorithm
+    - determine all the eigenvalues of a symmetric matrix
+
+
+---
+---
+<h1 align='center'> Error Analysis </h1>
+
+
+
+
+Round Off-Erros
+
+When a calculator or digital computer is used to perform numerical calculations, an unavoidable error, called round-off error, must be considered. 
+
+This error arises because the arithmetic performed in a machine involves numbers with only a finite number of digits, with the result that many calculations are performed with approximate representations of the actual numbers. There are two major approaches: chopping and rounding: 
+
+
+
+[Certain types of mathmatical ops are more susceptible to roundoff errors](http://web.engr.oregonstate.edu/~webbky/MAE4020_5020_files/Section%204%20Roundoff%20and%20Truncation%20Error.pdf)
+
+
+https://www.uio.no/studier/emner/matnat/math/MAT-INF1100/h10/kompendiet/kap5.pdf
+
+
+- Subtractive cancellation – subtracting of two nearly‐equal numbers results in a loss of significant digit(gives fewer significant digits.)
+
+- Dividing by a number with small magnitude or multiplying by a number with large magnitude will enlarge the error. 
+
+- Large computations - even if the roundoff error from a single operation is small, the cumulative error from many operations may be significant
+
+- Adding large and small numbers - as in an infinite series
+
+- Inner products -(i.e dot product) very common operation –solu tion of linear systems of equations.
+
+Reducing Round-Off Errors
+
+
+[Rewriting formulas to avoid rounding errors](https://www.uio.no/studier/emner/matnat/math/MAT-INF1100/h08/kompendiet/round-off.pdf)
+
+- [Nested arithmetic](https://www3.nd.edu/~zxu2/acms40390F16/Lec-1.2.pdf)
+
+https://scicomp.stackexchange.com/questions/21483/how-to-avoid-the-round-off-errors-in-the-larger-calculations
+
+
+- Subtraction, array with mixed signed values
+Floating point subtraction is not a stable operation. In the case the array contains mixed signed values, need some extra attentions to avoid that the two numbers in absolute value are very close.
+
+- Algorithm : finite sequence of procedure steps to be performed in a specific order to solve problem.
+
+- Characterizing Algorithm
+  - stable
+  - unstable
+  - conditionally stable
+  - growth of error
+    - linear
+    - exponential
+
+Numerical stability
+
+Motivation
+- 보통 머신러닝 알고리즘은 수치계산(Otpimization, Solving Systems of Linear Equations)을 엄청 많이 한다.
+  - 왜냐면 iterative하게 솔루션을 estimate하므로
+  
+1. log로 표현하자
+  - 아주 큰수나 아주 작은 수를 곱하거나 나눌때 arithmetic overflow/underflow가 생길 수 있음
+
+2. [Log-sum-exp trick](http://basicstatistics.tistory.com/entry/logsumexp-trick)
+  - 아주 큰 수나 아주 작은 수의 합을 할때 log를 이용
+  - exp(800) + exp(900)을 하려고 하면 오버플로우가 된다.
+  - 대안책
+  
+
+```python
+import numpy as np
+
+np.exp(800) + np.exp(900)
+```
+
+```python
+((np.exp(800) + np.exp(900))/np.exp(800))*np.exp(800)
+```
+
+```python
+(np.exp(0) + np.exp(100))*np.exp(800)
+```
+
+```python
+np.log(np.exp(0) + np.exp(100)) + np.log(np.exp(800))
+```
+
+3. https://timvieira.github.io/blog/post/2014/11/10/numerically-stable-p-norms/
+
+Condition number
+
+Conditioning : refers to how rapidly a function changes with respect to small changes in inputs.
+
+Poor Conditioning : rounding errors in the inputs can results in large changes in the output.
+
+$ f(x) = A^{-1}x$. When $A \in \Bbb{R}^{n \times n}$ has an eigenvalue decomposition, its condition number is $\max_{i,j} |\frac{\lambda_i}{\lambda_j}|$
+
+largest eigenvalue/smallest eigenvalue.
+
+Larget Condition number $\implies$ matrix inversion is sensitive to error in input due to intrinsic property of matrix itself, not the result of rounding error during matrix inversion.
+
+
+---
+---
+<h1 align='center'> ODE </h1>
+
+
+Initial Value Problem of ODE
+
+
+Lipshitz condition
+
+A function $f(t,y)$ is said to satisfy a Lipschitz condition in the variable y on a set $D \subset \Bbb{R}^2$ if a constant $L > 0$ exists with $|f(t,y_1) - f(t, y_2)| \leq L |y_1 - y_2|$
+whenever $(t,y_1), (t, y_2) \in D$ 
+
+
+---
+---
+SVD
+making calculation more robust to numerical rounding errors
+
